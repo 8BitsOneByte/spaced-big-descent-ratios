@@ -1,0 +1,56 @@
+\section{Multiplicity of an optimal length}\label{sec:runs}
+For each integer $l$ put $M_l=\#\{1\le j\le a:Z_j=l\}$. The positive multiplicities are the lengths of the successive constant runs in the spacing variable. Let $R_h=\sum_l(M_l-h)_+$ for integers $h\ge0$ and define
+\[
+ \lambda_h=\max_{0\le t\le1}\{t-h(C_0(0)-C_0(t))\}.
+\]
+Thus $R_0=a$, $\lambda_0=1$, and $R_h$ counts pairs $j,j+h$ having the same selected length. As before put $\kappa=-C_0''(0)/2$.
+
+\begin{theorem}\label{multiplicity}
+For $1\le h\le a$ we have the exact formula
+\begin{equation}\label{exactwidth}
+ R_h=\max_{0\le u\le a-h}\left(u+\sum_{i=1}^h(Z_{u+i}-Z_i)\right).
+\end{equation}
+Uniformly over $h\ge1$,
+\begin{align*}
+ R_h&=a\lambda_h+O(h),\\
+ \#\{l:M_l=m\}&=a p_m+O(m)\quad(m\ge1),\qquad
+ p_m=\lambda_{m-1}-2\lambda_m+\lambda_{m+1}.
+\end{align*}
+As $m\to\infty$, $p_m\sim1/(2\kappa m^3)$. If two spacings are drawn independently and uniformly from $\{1,\ldots,a\}$, the probability that they give the same length is
+\[
+ \frac{\sum_l M_l^2}{a^2}=\frac{\log a}{4\kappa a}+O(1/a).
+\]
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{tilts}, $f_j-f_{j+h}$ increases strictly with $j$. As long as this difference is at most one, rounding shows $0\le Z_j-Z_{j+h}\le1$, using Corollary~\ref{spacing}. From the first difference greater than one onwards, $Z_j-Z_{j+h}\ge1$. Hence the sum of the positive parts of $1-Z_j+Z_{j+h}$ is its maximum prefix sum, allowing the empty prefix. The positive parts are the indicators of equal lengths. Telescoping gives \eqref{exactwidth}.
+
+Uniformly, $Z_j=aC_0(j/a)+O(1)$ by \eqref{npeak}. The expression being maximized is
+\[
+ u-ah(C_0(0)-C_0(u/a))+O\big(h+h^2 u/a+h^3/a\big).
+\]
+Indeed $|C_0'(t)|=O(t)$ since $C_0'(0)=0$. By Lemma~\ref{curv}, $-C_0''$ has a strictly positive minimum. If $R_h>0$, the last equal pair starts at $j=O(a/h)$ and $h=O(\sqrt a)$, since
+$a(C_0(j/a)-C_0((j+h)/a))$ is bounded and dominates $(jh+h^2)/a$ up to a positive constant. Take this last $j$ as $u$ in \eqref{exactwidth}. For the reverse estimate the maximizer $t_h$ of the continuous expression satisfies $-C_0'(t_h)=1/h$. Thus $t_h=O(1/h)$ and $t_h\le t_1<1$. Use $u=\lfloor at_h\rfloor$ when $h\le\sqrt a$, for all sufficiently large $a$. Rounding costs $O(h)$ by boundedness of $C_0'$. For $h>\sqrt a$ the reverse estimate follows from $\lambda_h=O(1/h)$, including $h>a$. Second differences now give the formula for $p_m$.
+
+Near zero $C_0$ is even and analytic. By implicit inversion $t_h$ has an odd convergent series in $1/h$ starting at $1/(2\kappa h)$. It follows that $\lambda_h$ has an odd convergent series starting at $1/(4\kappa h)$. Taking second differences gives the asserted asymptotic for $p_m$. Finally $\sum_l M_l^2=a+2\sum_{h\ge1}R_h$. All terms vanish beyond a constant times $\sqrt a$, and the accumulated error up to that point is $O(a)$. The harmonic sum gives the probability formula.
+\end{proof}
+
+\subsection{The longest run}
+There is a distinction between the initial stretch in \eqref{plateau} and the longest run $M_*=\max_l M_l$. If $a$ is uniform on $\{1,\ldots,A\}$ and $A\to\infty$, then
+\begin{equation}\label{longest}
+ \sqrt{\kappa/a}\,M_*\ \Longrightarrow\
+ \max\{\sqrt U,\sqrt{1+U}-\sqrt U\},\qquad U\text{ uniform on }[0,1].
+\end{equation}
+The support is $[1/\sqrt3,1]$. In particular the longest run can occur after the first change of length.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{runs.pdf}
+\caption{The two run lengths on their common scale, with $\kappa\simeq .888004$. The limiting distribution functions on their supports are $t^2$ and $t^2-(1-t^2)^2/(4t^2)$, respectively. At distance 80 the initial run has width one and the next has width eight. At distance 900 the initial run is longest, with width twenty.}
+\label{fig:widths}
+\end{figure}
+
+To see this let $F_a(j)=(P_{3a+2}(j)-2)/3$, including $j=0$, and let $u_a$ be the fractional part of $F_a(0)+1/2$. It is equidistributed by Theorem~\ref{law} and $F_a(0)-F_a(1)=O(1/a)$. On a subsequence with $u_a\to u\in(0,1)$, put $t=j\sqrt{\kappa/a}$. On bounded $t$ intervals,
+\[
+ F_a(j)=F_a(0)-t^2+O(1/a).
+\]
+Outside arbitrarily short neighborhoods of the points $\sqrt{u+i}$, $i=0,1,\ldots$, nearest-integer rounding is forced. Thus the rescaled successive widths tend to $\sqrt u$ and $\sqrt{u+i+1}-\sqrt{u+i}$, $i\ge0$. The latter widths decrease. No later long run is missed, since for $j\ge B\sqrt a$ the equal-pair bound in the proof of Theorem~\ref{multiplicity} gives $h=O(\sqrt a/B)$, uniformly in $B\ge1$. Taking $B$ large, then excluding arbitrarily small neighborhoods of 0 and 1 for the phases $u_a$, proves \eqref{longest}. The two displayed functions agree at $u=1/3$.

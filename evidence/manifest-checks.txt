@@ -1,0 +1,4 @@
+weighted rows 3602 coefficients Counter({'k': 9774048, 'r': 9745200}) all 19519248
+height rows 3602 coefficients Counter({'k': 6503418, 'r': 6503400}) all 13006818
+Polynomial ray manifest passed 33675
+Literal binary enumeration through 12, invalid parity and polynomial spot checks passed.

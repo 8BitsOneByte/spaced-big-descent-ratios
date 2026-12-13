@@ -1,0 +1,2 @@
+Four powers of u removed through degree 18. Time 1.28
+Certified intervals 36 min margin 109.57337418346268 max amp norm 1.4471809693394813 max depth 6 time 11.71

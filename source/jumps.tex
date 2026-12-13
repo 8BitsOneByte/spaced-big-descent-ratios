@@ -1,0 +1,44 @@
+\section{Sharp changes of the discrete optimum}\label{sec:jumps}
+Here we prove Theorem~\ref{jumps}. We compare adjacent rows of optimizers by changing the three quantities $(r,3j,D)$ together, keeping track of the step sign even when the optimizer is not unique. For $r<25000$ the script \fl{jumps.py} checks the three assertions by the integer recurrence in Appendix~\ref{sec:dyadic}, storing the lengths through $r=25002$. It checks all three residues. For the fixed-gap shift $r\mapsto r+3$ on these individual rays there is one additional change of 9 at $(r,j)=(4,1)$. That ray never wins the global comparison.
+
+\subsection{A neighborhood of the sign change}
+Let $r\ge25000$. In the notation of Appendix~\ref{sec:order} write
+\[
+ z=1/D,\qquad F(x,b,z)=\calB_b G(x),\qquad
+ G(v)=2\ph(v)+\sum_{i=1}^6g_i(v)z^i.
+\]
+The localization there can be tightened to the two windows $[.1005,.101]$ and $[.1592,.15925]$. For the latter use $u(2x)>.2865$, $u(x)<.1946$ and the correction bounds in \fl{growth\_check.py}, giving $G(2x)-2G(x)+G(0)>.001$. The columns of all maxima and their predecessors are therefore in $[.1004,.1593]$ in the $x$ coordinate, since the spacing in $1/x$ is $6/r$. The straight segments of indices used below stay in $.10\le x\le.16$, $0<b\le x$, $z\le1/156250$. Indeed the changes in $r,3j,D$ have absolute values at most $3,3,54$, respectively, and all endpoint gaps are admissible. At every lattice endpoint the normalized step differs from $F$ by at most $.08/D$, by \eqref{growtherr}. For the low-accuracy case use $b>.085$ and $80/(.085^2D^2)<.08/D$. In the other case use $b\ge3/D$.
+
+A change $(r,3j,D)\mapsto(r+p,3j+s,D-d)$ has directional derivative of $F$, along the linear interpolation with parameter from zero to one, equal to $z\mathcal L$ where
+\[
+ \mathcal L=(p+dx)F_x+(s+db)F_b+d zF_z.
+\]
+The following inequalities are verified below. In the region just stated and $|F|\le10^{-5}$ we have $\mathcal L>1/2$ for the directions
+\begin{align}
+ &(0,3,36),\qquad(3,0,-24),\qquad(-3,0,54),\label{dirs}\\
+ &(3,3,-18),\qquad(-3,-3,24)\quad\text{when } b/x\ge.9999.\label{diags}
+\end{align}
+Consequently a nonnegative step at the start gives a strictly positive step at the end. In fact a path starting above the indicated band cannot enter it from above. If it starts inside and ends inside, the increase is at least $1/(2\max D)$, more than the sum of the two endpoint error allowances. A path starting with a nonnegative step cannot start below the band. The reverse statement takes a nonpositive step at the end to a strictly negative one at the start.
+
+\subsection{Verifying the derivatives}
+For $q=b/x\le1/8$, comparison with $F(.12,.015,z)>.01$ gives $x<.12$ in the band, by the monotonicity in $b$ and the positivity of $G'''$. All three arguments then belong to $[.0875,.135]$. The polynomial bounds of Appendix~\ref{sec:order} give $16<G'''<90$ and $|z\partial_zG''|<.02$ there. Hence $F_x\ge8$, $-74/12\le F_b\le0$, $|zF_z|\le.01$ by the triangular integral. Substitution proves \eqref{dirs}.
+
+For $1/8\le q\le1$ the following interval calculation uses \fl{jump\_check.py}. Subdivide $[1/8,1]$ initially in intervals of length $1/128$. Given $[a,c]$, find rational $L,U$ in $[.10,.16]$ with
+\[
+ F(L,aL,z)<-10^{-5},\qquad F(U,cU,z)>10^{-5}
+\]
+uniformly in $z$. These enclose every $x$ under consideration by the two monotonicities. Interpolated values are used only to propose these rational bounds. At each test take $x\in[L,U]$, $b\in[aL,cU]$. For $x-b,x,x+b$ use, respectively, the intervals
+\[
+ [L(1-c),U(1-a)],\qquad[L,U],\qquad[L(1+a),U(1+c)].
+\]
+Writing $G'_\pm=G'(x\pm b)$, $G'_0=G'(x)$, the expression to bound is
+\[
+ 2b^2\mathcal L=(p+dx)(G'_++G'_--2G'_0)
+   +(s+db)(G'_+-G'_--4bF)+d\delta_b(z\partial_zG)(x).
+\]
+The bounds for terms after $g_1$ in $G,G'$ and $z\partial_z G$ are $1000z^2,10^5 z^2,1000z^2$ by \fl{growth\_check.py}. Evaluate $2\ph'$ at the endpoints and include its unique minimum if necessary. Evaluate $g_1$ and $g_1'$ by rational interval arithmetic in $u$. Bounds for $u$ are certified by substitution in $x(u)$, and the logarithms for the bracket tests use outward ball arithmetic. Check \eqref{diags} too on every interval meeting $[.9999,1]$. Bisect if necessary. There are 130 accepted intervals, with a least lower bound greater than $.61$ for $\mathcal L$.
+
+\subsection{Returning to lengths}
+Start from an optimal length $N$ on the ray $r=3a+2$. At $N-3$ the step is nonnegative. The first direction in \eqref{dirs} gives a positive step at $N-21$ on the same ray with gap $j+1$, so every new maximum is at least $N-18$. The opposite bound was proved in Appendix~\ref{sec:order}. The second direction gives a positive step at $N+9$ on the next distance with unchanged gap, hence a maximum at least $N+12$. At $N$ the original step is nonpositive. The third direction applied backwards gives a negative step at $N+27$ for that next distance, hence a maximum at most $N+27$.
+
+When $j=a$, $3j/r=1-2/r>.9999$ and this condition holds all along the two diagonal comparisons. The first direction of \eqref{diags} from $N-3$ gives a strictly positive step at $N+6$ for the new diagonal, and the second backwards from $N$ gives a strictly negative step at $N+12$. Thus the new length is $N+9$ or $N+12$. This proves Theorem~\ref{jumps}.

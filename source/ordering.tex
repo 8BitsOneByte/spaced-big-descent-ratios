@@ -1,0 +1,72 @@
+\section{Ordering the maxima at different gaps}\label{sec:order}
+We prove the all-size assertion of Corollary~\ref{spacing}. For $3\le r\le25000$, the implementation \fl{order.py} retains the entire row of maximizing lengths for every slack and checks all consecutive gap comparisons. Its sign determinations use Appendix~\ref{sec:dyadic}. Below take $r\ge25000$, $.10\le x=r/D\le.16$, so $D\ge156250$. Every gap up to $\lfloor r/3\rfloor$ is admissible in this region.
+
+\subsection{Uniform growth estimates}
+Use $v$ for the fraction of slack in one column, $u$ for its saddle variable, and
+\[
+ G(v)=2\ph(v)+\sum_{i=1}^6 g_i(v)D^{-i}
+\]
+from \eqref{stepseries}. All derivatives below hold $D$ fixed. We need the effective estimates
+\begin{align}
+ |\log T(v,1/D)-G(v)|&<
+ \begin{cases}
+  21D^{-4}&.015\le v\le.32,\\
+  40D^{-2}&0\le v<.015,
+ \end{cases}\label{growtherr}\\
+ G'''&>0\quad (0\le v\le.32),\qquad
+ G''''<-100\quad (0\le v\le.16),\notag\\
+ G'''(w)&\le G'''(.16)\quad(.16\le w\le.32).\label{growthder}
+\end{align}
+Here $T$ is the quotient of counts, not its formal expansion.
+
+We describe the rational checks. Put $J=s(1-u^2)$, $B=uM+3s$, $W_0=JL_0^3$. In the Gaussian expansions of Appendix~\ref{sec:est} take the two middle entries $X_{0,0},X_{1,0}$ of the weighted comparison. Their quotient multiplied by $\exp(2\ph)$ is $T$. Take formal logarithms using the variable $y/E$, where $y=1/N$ and $E=Z^2 L_0^2$. If the coefficients of their difference in the order $1,0$ are $p_i$, then
+\[
+ g_i=h_i/W_0^i,\qquad h_i=(p_i/u^i)B^i,\qquad
+ \frac{N}{D}=\frac{uLs}{Z^2 B}.
+\]
+All divisions by $u^i$ are exact and $h_i(0)=0$ for $1\le i\le18$. Use $dv/du=3L_0/B^2$ and $(2\ph)'=2MB^2/(3JL_0)$ for derivatives. The translation bound of Appendix~\ref{sec:est}, starting with intervals of length $.001$ on $[0,.288]$ and allowing bisection, gives the following tests in \fl{growth\_check.py}. The total is 289 intervals.
+\begin{itemize}
+\item $G'''>0$ throughout. It exceeds 16 up to $u=.196$, and is less than 16 from $u=.202$ onwards. Also $G''''<-100$ up to $u=.202$. Since $u(.16)<.196$ these give \eqref{growthder} and the preceding derivative bounds.
+\item For $u\ge.035$ we have $D/N<100$ and $\sum_{i=7}^{18}|g_i|D^{7-i}<1.6\cdot10^9$. For $u\le.036$ we have $|g_1|<1$ and $\sum_{i=2}^{18}|g_i|D^{2-i}<8$. For $.002\le u\le.036$ we have $D/N<2000$. The threshold $v=.015$ lies between $u=.035$ and $.036$ in the saddle coordinate.
+\end{itemize}
+
+Let $r'=vD$ be the integer slack of this column. For $r'\ge1803$ and $u\ge.002$ use \eqref{amplitude} with $B$ there replaced by the numerical amplitude bound 200. The polynomial norm tests of \fl{weight\_check.py} give a norm below $1.5$ at $1/50$ for each of these two middle entries. Hence the nonconstant part has norm below $1/2$ and each formal logarithm has norm below $\log2$. Truncating the two logarithms after degree 18 and including the integral errors costs less than $10^{36}N^{-19}$. This is less than $D^{-4}$ when $D/N<100$ and less than $D^{-2}$ when $D/N<2000$, since $N>1000$. This proves \eqref{growtherr} in the stated region.
+
+In fact for $v\ge.015$ the sharper bound $5\cdot10^{11}D^{-7}$ follows from
+$1.6\cdot10^9+10^{36}100^{19}/156250^{12}<5\cdot10^{11}$. It is useful in \fl{fast\_peak.py}, which accepts a predicted maximum only after enclosing the two log steps on opposite sides of zero. For example at $(r,j)=(40917,1)$ the step at $k=111057$ lies between $1.175\cdot10^{-21}$ and $1.176\cdot10^{-21}$, followed by a negative step. The program can return an inconclusive result without asserting equality.
+
+For $r'\ge1803$, $u<.002$, repeat the small-disk argument of Appendix~\ref{sec:est} with $r'$ fixed. On $|u|=.002$, the norm of each truncated integral in $1/r'$ at $20/1803$ is below three. At $6/1803$ its nonconstant part has norm below $.6$. Consequently the sum of the two logarithmic tails at $1/r'$ is at most $3(1803/(6r'))^{19}$. Including the two integral errors adds at most $10^{35}/(r')^{19}$. The integrals are within $.2$ of one on the circle and hence inside it. The error of the order-18 expansion for the logarithmic quotient vanishes to order at least two at zero. Indeed $\log T=2r'/k'+O((k')^{-2})$ by the leading coefficient polynomial at fixed $r'$, where $k'=(D-r')/3$. Also $2\ph=2r'/k'+O((k')^{-2})$ and $g_i(0)=0$. Multiply the error by $D^2$, with $D=r' B/(uM)$. On the circle $|D|<1600r'$ and the resulting bound is below one. The maximum modulus principle gives the same bound inside. This yields the low-$v$ estimate.
+
+For $1\le r'\le1802$ we have $v\le1802/156250$ and $u<1/30$. Substitute $u=X/(1+30X)$ and $k'=r's/(uM)$. The following inequality holds for every $X>0$ where the polynomial ratio is evaluated:
+\begin{equation}\label{smallgrowth}
+ \left|D^2\left(\frac{B(r',k'+2)}{B(r',k')e^{2\ph(v)}}-1\right)-Dg_1(v)\right|<20.
+\end{equation}
+Here $B(\cdot,\cdot)$ denotes \eqref{count}, extended polynomially in its second argument. The computation \fl{small\_growth.py} uses
+\begin{align*}
+ e^{2\ph}&=(1+u)^3(1-u)/s^2,\\
+ g_1&=\frac{-32u^2(5u-3)(125u^5-375u^4+200u^3-10u^2-45u-7)}
+ {s(25u^3-25u^2+15u+1)^2}.
+\end{align*}
+For clarity, put $a=1+30X$, $p=a^3 uM$, $Q=a^3s$, $H=p+3Q$. Form the integer polynomials $C_i=2^{r'} r'! p^{r'} B(r',r' Q/p+i)$ for $i=0,2$ by falling products. Write the last displayed two rational functions as $W/V$ and $g/d$ by homogenizing their numerators and denominators to degrees four and eight. The numerator and denominator for \eqref{smallgrowth} are
+\[
+ (r'H)^2 d(C_2 V-C_0 W)-r'Hp C_0 Wg,\qquad p^2 C_0 Wd.
+\]
+After removing $X^2$, the $3r'+17$ denominator coefficients are positive and each numerator coefficient has modulus below twenty times its counterpart. Thus \eqref{smallgrowth} follows. Taking logarithms, $|g_1|<1$ and the bound on $g_2,\ldots,g_6$ give the required $40D^{-2}$. At $r'=0$ both logarithms vanish exactly.
+
+\subsection{Sign comparisons}
+For fixed $x$ the normalized second difference of $G$ is
+\[
+ \calB_b G(x)=\frac12\int_{-1}^1(1-|t|)G''(x+bt)\,dt.
+\]
+For $0<h\le x$ we have $G'''(x-h)-G'''(x+h)>100h$. Indeed the left half gives the decrease of at least $100h$ and the right value is at most $G'''(x)$ by \eqref{growthder}. Differentiation under the integral gives
+\[
+ \partial_{b^2}\calB_b G(x)\le-100/48 .
+\]
+Take $b_1=3j/D$ and $b_2=b_1+3/D\le x$. The decrease is at least $100(b_2^2-b_1^2)/48$. If all slack fractions are at least $.015$, the total comparison error by \eqref{growtherr} is at most
+$42D^{-4}(b_1^{-2}+b_2^{-2})<6D^{-2}$, whereas the decrease exceeds $56D^{-2}$. Otherwise $b_1>.084$, and the error is below $160D^{-2}/.084^2$, whereas the decrease exceeds $D^{-1}$. Thus the normalized forward difference in \eqref{discrete} is strictly decreasing in $j$ at every column in this region.
+
+It remains to localize the change of sign. For $.10\le x\le.101$, $G''(x)<-.2$, so $\calB_b G(x)<-.1$ by comparison to $b=0$. For $.15998\le x\le.16$,
+\[
+ G(2x)-2G(x)+G(0)>.001
+\]
+by direct bounds on $\log W(Y)$ and on the six corrections, verified by \fl{growth\_check.py}. Comparison to $b=x$ gives a positive lower bound $.001/(2x^2)$ for the normalized difference. The errors above are smaller than both margins. Lattice columns occur in both windows since the reciprocal coordinates $1/x$ advance by $6/r$. Theorem~\ref{shape} now places every maximum in $[.10,.16]$ in the $x$ coordinate. At a maximizing column for $j$ the step is nonpositive, so the step for $j+1$ there is strictly negative. Applying Theorem~\ref{shape} once more proves the desired ordering, including either choice of maximizer.

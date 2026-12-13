@@ -1,0 +1,9 @@
+jumps-25002.csv rays 104179167
+tilts-25002.csv rays 104179167
+order-25000.csv rays 104162500
+figures-3000.csv rays 1499500
+brackets-100000.csv rays 1666650000
+hull-25002.csv rays 104179167
+Verified all hull manifest rows.
+Small slack coefficient pairs 4904143
+All comparisons, checksum overlaps and small-row tilt counts passed.

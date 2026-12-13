@@ -1,0 +1,14 @@
+drop 0 q 0 probability [0.263732605 +/- 6.84e-10]
+drop 3 q [0.49615258639 +/- 4.86e-12] probability [0.385859405 +/- 7.18e-10]
+drop 6 q [0.76854518932 +/- 3.78e-12] probability [0.1892546049 +/- 3.75e-11]
+drop 9 q [0.89336003085 +/- 5.37e-12] probability [0.0881693858 +/- 6.68e-11]
+drop 12 q [0.95396818041 +/- 3.20e-12] probability [0.0447618095 +/- 6.16e-11]
+drop 15 q [0.98650403424 +/- 3.27e-12] probability [0.0240565429 +/- 7.33e-11]
+drop 18 q 1.00000000000 probability [0.0041656475 +/- 1.20e-11]
+distinct length slope [0.736267395 +/- 6.84e-10]
+a 80 counts [20, 31, 16, 6, 4, 2, 0]
+a 900 counts [236, 348, 171, 79, 40, 21, 4]
+a 999 counts [263, 385, 190, 87, 46, 23, 4]
+largest observed absolute deviations from a times the probabilities
+[1.85438397 2.06200885 1.83349971 1.8515571  1.80667134 2.04480615
+ 1.26611224]

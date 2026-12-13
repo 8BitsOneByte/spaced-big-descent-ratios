@@ -1,0 +1,75 @@
+\section{Comparisons for every spacing}\label{comparison}
+\begin{lemma}\label{adjacent}
+For every $r\ge3$ and admissible $k\ge1$ we have
+\begin{align}
+ (n+2)^2(q_r(k+2)-q_r(k))&>(n+5)^2(q_r(k+4)-q_r(k+2)),\label{weighted}\\
+ q_{r+1}(k+1)&>q_r(k).\label{height}
+\end{align}
+\end{lemma}
+We give the polynomial part of the proof here. The two-parameter estimate is proved in Appendix~\ref{sec:est}.
+
+\begin{proof}[Proof for $\min(r,k)\le1802$]
+First fix $3\le r\le1802$ and put $k=2-(r\bmod2)+2X$. Compute the polynomials $v! B(v,l)$ from \eqref{count} for each required $(v,l)$. At an argument $(r',k')$, let $U_s=(r'-3s)!\,B(r'-3s,k'+s)$ for $s=-1,0,1$. Write
+\[
+ q_{r'}(k')=L_{r',1}\,U_{-1}U_1/U_0^2.
+\]
+For \eqref{weighted} the factor $L_{r,1}$ cancels, and in \eqref{height} use $L_{r+1,1}/L_{r,1}=(r+1)^2/((r+4)(r-2))$.
+
+Next fix $1\le k\le1802$ and put $n=\lceil(3k+1802+2)/2\rceil+X$. For a column $l$ use $l!\, b_{n',l}$ from the first sum of \eqref{count}, at the appropriate shifted length $n'$. All upper arguments in the nonzero weights are nonnegative. For column zero use the constant two. With $V_s=(k'+s)!\,b_{n',k'+s}$ the quotient is
+\[
+ q_{r'}(k')=\frac{k'}{k'+1}\frac{V_{-1}V_1}{V_0^2}.
+\]
+
+In each inequality clear the product of the positive denominators of its distinct ratios, collecting the repeated middle ratio only once. The following finite computation gives the number of coefficients in ascending powers of $X$. Every entry counted is strictly positive, including the constant coefficient.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Fixed parameter & Polynomials per comparison & \eqref{weighted} & \eqref{height}\\
+\midrule
+$r=3,\ldots,1802$ & 1800 & $6r-1$ & $4r+3$\\
+$k=1,\ldots,1802$ & 1802 & $6k+15$ & $4k+3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, if $a_l/b_l$ represents $q_r(k+2l)$, the first numerator is
+\[
+ (n+2)^2(a_1 b_0-a_0 b_1)b_2+(n+5)^2(a_1 b_2-a_2 b_1)b_0.
+\]
+The second is the ordinary cross difference with the larger argument first. The scripts \fl{strips\_cert.py} and \fl{height.py} perform these operations in $\Z[X]$ and check degrees and signs. They evaluate the two finite sums by grouping consecutive terms in a binary tree. Equivalently one can form each binomial by a falling product and add the terms directly. Since $X$ runs through all nonnegative integers, the checks cover the two entire strips.
+\end{proof}
+
+\begin{lemma}\label{startrise}
+For $k=c$ we have $Q_{r,j}(k+2)>Q_{r,j}(k)$.
+\end{lemma}
+\begin{proof}
+Put $T_{n,l}=b_{n+3,l+2}/b_{n,l}$. We need
+$T_{n,k-j}T_{n,k+j}>T_{n,k}^2$.
+Write $U_t(z)=\sum_i\binom i{t-i}z^i$. Its recursion $U_t=z(U_{t-1}+U_{t-2})$ gives the coefficientwise bounds
+\[
+ z U_t\ \le\ U_{t+2}=(z+z^2)U_t+z^2 U_{t-1}\ \le\ (2z+z^2)U_t
+ \qquad(t\ge2).
+\]
+In \eqref{count} the shifts by one and two replace $\binom{n-i}{l}$ by $\binom{n+2-i}{l+2}$ and $\binom{n+1-i}{l+2}$. Neither supplies a nonzero term where the original vanishes. Using $\lceil(l+2)/2\rceil\le i\le l+2$ gives, for $n\ge l+2$ in the support,
+\[
+ \frac{(n-l)(n-l-1)}{(l+1)(l+2)}
+ \le T_{n,l}\le
+ \frac{3(n-\lceil(l+2)/2\rceil+2)^2}{(l+1)(l+2)}.
+\]
+For $j\ge60$ use $k=j+\epsilon$, $\epsilon=0,1$, and $n\ge3j+1$. Then
+\[
+ T_{n,k-j}\ge(.98n)^2/6,\qquad
+ T_{n,k+j}\ge(.32n)^2/(2.05j)^2,\qquad
+ T_{n,k}\le 3n^2/j^2.
+\]
+Their comparison is strict already at $j=60$.
+
+For $1\le j<60$ and $\epsilon=0,1$ put $n=3j+1+2\epsilon+X$, the smallest feasible length plus $X$. Form $T_{n,l}$ as the ratio of the factorial-scaled column polynomials above with the factor $(l+1)(l+2)$ in the denominator. For each of these 118 cases \fl{start.py} checks that the numerator of $T_{n,k-j}T_{n,k+j}-T_{n,k}^2$ after clearing denominators has only positive coefficients.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{shape}]
+Divide \eqref{weighted} by $q_r(k+2)$. Apply $1-1/x\le\log x\le x-1$ to the two ratios of consecutive values. This proves \eqref{wlog} for $j=1$. The exact telescoping identity
+\begin{equation}\label{tent}
+ \log Q_{r,j}(k)=\sum_{|s|<j}(j-|s|)\log q_{r-3s}(k+s)
+\end{equation}
+follows by taking the second difference of the triangular weights. Each adjacent comparison belongs to the same row, with the same length weights and a valid column. Adding with positive coefficients gives \eqref{wlog} and \eqref{increase}. By Lemma~\ref{startrise} and Theorem~\ref{third}, the strictly decreasing weighted differences start positive and end negative. At most one vanishes. Finally \eqref{increase} sends every optimizer to a strictly larger value on the next ray at the same gap. This proves all the assertions.
+\end{proof}

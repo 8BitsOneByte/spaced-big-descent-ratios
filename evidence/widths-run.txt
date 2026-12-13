@@ -1,0 +1,5 @@
+Approximate curvature coefficient 0.8880037453700921 logarithmic coefficient 0.2815303441043572
+Distance 80 distinct 60 top widths [1, 8, 4, 3, 2, 3, 2] max width 8 pairs 172
+Distance 900 distinct 664 top widths [20, 17, 12, 9, 8, 7, 7] max width 20 pairs 2402
+Distance 999 distinct 736 top widths [32, 14, 11, 9, 8, 7, 7] max width 32 pairs 3059
+Integer count identities 499500 through distance 999

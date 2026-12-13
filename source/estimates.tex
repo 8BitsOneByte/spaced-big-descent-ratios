@@ -1,0 +1,121 @@
+\section{Effective comparison off the two strips}\label{sec:est}
+This appendix completes Lemma~\ref{adjacent}. Assume $r,k\ge1803$. Use the parameters of Section~\ref{sec:uniform} and put
+\[
+ w=\frac1{1+m}=\frac{s}{Z},\quad Z=s+uM,\quad
+ \eta=V w^2=\frac{uL}{Z^2},\qquad N=k\eta,\qquad y=N^{-1}.
+\]
+Here $m=r/k$ and $V=\dd^2 f(\rho)$. For $t=\rho\exp(w\zeta)$ write $\Delta f=f(t)-f(\rho)$, and similarly for other functions. Set
+\begin{align*}
+ \Psi&=(\Delta f-mw\zeta)/\eta,\qquad \calH=2\Psi/\zeta^2,\qquad \calH(0)=1,\\
+ \mathcal I(A)&=\sqrt{N/(2\pi)}
+ \int_{-\pi/w}^{\pi/w} e^{N\Psi(\ii h)} A(\ii h)\,dh.
+\end{align*}
+For \eqref{weighted} take $l=0,1,2$ and $d_l=2l$, $e_l=0$. For \eqref{height} take $l=0,1$ and $d_l=e_l=l$. In both cases put
+\[
+ X_{l,i}=\mathcal I\left(\frac{g(t)}{g(\rho)}
+ \exp\big((d_l+i)\Delta f+(3i-e_l)w\zeta\big)\right),\qquad i=-1,0,1.
+\]
+All are positive by coefficient extraction. Put $A_l=X_{l,-1}X_{l,1}$ and $B_l=X_{l,0}^2$. Then $A_l/B_l$ equals $q_{r+e_l}(k+d_l)$, since the omitted exponential factors are geometric in $i$. Define
+\[
+ S=2(n+2)w\eta y=1+2w+6w\eta y,\qquad T=S+6w\eta y.
+\]
+We must prove positivity of the following two expressions, with the respective choices of $X$,
+\begin{align}
+ \mathcal W&=S^2(A_1B_0-A_0B_1)B_2+T^2(A_1B_2-A_2B_1)B_0,\label{detW}\\
+ \mathcal J&=A_1B_0-A_0B_1.\label{detJ}
+\end{align}
+
+\subsection{Gaussian estimates}
+We use the contour estimates of \cite[Appendix A]{Adjacent}. We specify the bounds and the small change in the numerical remainder here. For an amplitude analytic on $|\zeta|\le.70$ with bound $B$ there and on the imaginary segment, write
+\[
+ c_i=(-1)^i(2i-1)!![\zeta^{2i}]\,A(\zeta)\calH(\zeta)^{-i-1/2},
+ \qquad (-1)!!=1 .
+\]
+Then $\eta<1.05$, $N>.556\min(k,r)>1000$ and
+\begin{equation}\label{amplitude}
+ \left|\mathcal I(A)-\sum_{i=0}^{18}c_i y^i\right|
+ <10^{33}B y^{19}.
+\end{equation}
+For clarity, the contour estimate gives $\Re\calH>.60$ on the disk, and $\Re\calH>.75$, $|\calH|<1.06$ for $\zeta=\ii h$, $|h|\le.57$. The inverse of $\xi=\zeta\sqrt{\calH}$ therefore exists on $|\xi|\le.54$ by Rouch\'e's theorem. Stop the image of the imaginary contour at $|\xi|=s_0=.435$ on each side and join it to the central Gaussian segment by shorter circular arcs. The endpoints have $.41<|h|<.57$. The arcs and discarded tails cost at most $60B\sqrt N e^{-.065N}$. By Lagrange inversion the transformed amplitude coefficients are $[\zeta^j] A\calH^{-(j+1)/2}$, bounded by $1.3 B\,(.54)^{-j}$. Integrating the first 38 powers gives the stated $c_i$. The sum of the three error bounds per unit amplitude is
+\begin{equation}\label{scalar}
+ 60\sqrt N e^{-.065N}+20e^{-Ns_0^2/2}
+ +\frac{1.3}{1-s_0/.54}\frac{37!!}{(.54^2 N)^{19}} .
+\end{equation}
+The middle term pays for extending the polynomial to the whole Gaussian line. Even after multiplication by $1.03$ this is less than $10^{33}N^{-19}$ at $N=1000$ and hence for all $N\ge1000$. The same contour proof, with any fixed number of terms, gives an asymptotic expansion as $N\to\infty$.
+
+For the present real amplitudes one may take $B=200000$, or $B=20$ for $u\le.02$. Indeed let
+\[
+ p=\frac{\rho^2}{1-\rho^2}(e^{2w\zeta}-1),\qquad q=u^2(e^{2w\zeta}-1).
+\]
+The amplitude equals
+\[
+ \frac{\exp((3+d_l+i)\Delta a+(3i-e_l)w\zeta)}
+ {(1-p)^{1+d_l+i}\sqrt{1+q}},\qquad a(t)=\arsinh(t/2).
+\]
+On the disk $|p|\le.70$, $|q|\le.175$ by \cite[Appendix A]{Adjacent}, and $|\Delta a|\le .70 u w e^{.70}/\sqrt{.825}<.26$ using $uw<1/6$. For the height case $|3i-e_l|$ may be four. Then $3+d_l+i\le5$ and $1+d_l+i\le3$. For small $u$ use $|p|\le4u^2(e^{1.4}-1)/s$ and $|q|\le u^2(e^{1.4}-1)$. On the imaginary segment $\Re\Delta a\le0$, $|1-p|\ge1$, $|1+q|\ge1-2u^2$. The scalar checks use \fl{contour\_constants.py}.
+
+\subsection{Signs through order eighteen}
+Use tildes for series through degree 18 in $y$. To compute them take $t=\rho\exp(s L_0 h)$ and $E=Z^2 L_0^2$. The new inverse variance is $y/E$. Form
+\[
+ H(h)=\sum_{i=0}^{36}\frac{2\dd^{i+2}f(\rho)}{(i+2)!\,V}(sL_0 h)^i.
+\]
+For a fixed $l,i$ use $p_0=1$ and
+\[
+ p_{a+1}=\frac{s\dd p_a-a(\dd s)p_a+
+ ((1+d_l+i)uM+(2u-u^2+3i-e_l)s)p_a}{a+1}.
+\]
+Here $\dd=u(1-u^2)\partial_u$. This recursion is obtained by differentiating the amplitude, clearing one power of $s$ per derivative. With $\mathcal A(h)=\sum_{a=0}^{36}p_a(L_0 h)^a$ use
+\[
+ \widetilde X_{l,i}=\sum_{\nu=0}^{18}(-1)^\nu(2\nu-1)!!
+ [h^{2\nu}]\mathcal A(h)H(h)^{-\nu-1/2}(y/E)^\nu .
+\]
+All operations use rational polynomials. On inserting these series and truncating the determinants, the forms obtained are
+\[
+ \widetilde{\mathcal W}=\frac{u^4}{Z^6}\sum_{\nu=3}^{18} C_\nu(u)(y/E)^\nu,\qquad
+ \widetilde{\mathcal J}=\sum_{\nu=2}^{18} J_\nu(u)(y/E)^\nu.
+\]
+The vanishing coefficients and the four exact factors of $u$ are checked before interval evaluation.
+
+For a polynomial $P$ on $[a,b]$ expand $P(a+t)=\sum p_i t^i$ and use the enclosure $p_0\pm\sum_{i>0}|p_i|(b-a)^i$. Starting with $[0,56/125]$ bisect until the following three inequalities hold, bounding the leading coefficient from below and subtracting absolute upper bounds for the subsequent coefficients with $y\le1/1000$. For the last inequality take the sum of absolute monomials in $y$ at $1/50$.
+\begin{equation}\label{polychecks}
+ \frac{\widetilde{\mathcal W}}{u^4y^3}>100,\qquad
+ \frac{\widetilde{\mathcal J}}{y^2}>\frac1{10},\qquad
+ \|\widetilde X_{l,i}\|_{1/50}<2 .
+\end{equation}
+The tests \fl{weight\_check.py} and \fl{height\_check.py} accept 36 and 20 intervals, respectively. Each norm at $y\le.001$ is at most $1+1/20$ since the constant coefficient is one. By \eqref{amplitude} each full integral has modulus less than $1.1$.
+
+In \eqref{detJ} the normalized error after division by $y^2$ is at most
+\[
+ 2\left(2^4/20^{19}+8(1.1)^3 B\,10^{33}/1000^{19}\right)1000^2<.01 .
+\]
+The first term bounds truncation of the product, using the norm at $1/50$. The second uses a telescoping difference of products. This proves \eqref{height}. In \eqref{detW}, $\|S\|_{1/50},\|T\|_{1/50}\le4$. For $u\ge a$ the error divided by $u^4y^3$ is at most
+\[
+ \frac{64\cdot1000^3}{a^4}
+ \left(\frac{2^6}{20^{19}}+\frac{6(1.1)^5 B\,10^{33}}{1000^{19}}\right)<1
+\]
+for $(a,B)=(.002,20)$ on $[.002,.02]$ and $(.02,200000)$ above it. The factor 64 accounts for four products and the squared weights.
+
+\newpage
+\subsection{The small disk}
+The remaining case is $0<u<\delta=1/500$ in \eqref{detW}. Fix the positive integer $r$ and allow $u$ to be complex with $|u|\le\delta$, setting $k=r/m$ and $y=m/(r\eta)$. Use $t=\rho e^\zeta$ and phase $\psi=\Delta f/m-\zeta$, with exponent $r\psi$ and normalization $\sqrt{rV/(2\pi m)}$. This is the original integral after rescaling for positive $u$. The phase and all amplitudes are holomorphic at zero by removal of the factors $u$. The ratio $V/m$ is near one. All square roots use the branches determined there.
+
+The full determinant vanishes to order at least four at zero. In fact the ratios of integrals are the corresponding ratios of polynomial coefficients $[t^v]g(t)e^{lf(t)}$. At the admissible integer points this polynomial in $l$ agrees with \eqref{count}, and hence the two polynomials agree identically. For fixed $r$ the common expansion $q_r(k)=L_{r,1}+c_1/k+c_2/k^2+\cdots$ converges at infinity. Thus $(n+2)^2\Delta q_r(k)$ has a constant term and a convergent series in $1/k$, and its first difference is $O(k^{-2})$. Multiplying by $(2w\eta y)^2=O(k^{-2})$ and the bounded denominator factors gives $O(u^4)$. The truncated determinant already has this factor. It suffices to bound their difference on the circle and apply the maximum modulus principle after division by $u^4$.
+
+Here $p,q$ use $w=1$ in the exponentials. Direct differentiation gives
+\[
+ \psi''=\frac{(1-u^2)s}{M}e^\zeta(1+q)^{-3/2}
+ +\frac{16u(1-u^2)}{s M} e^{2\zeta}(1-p)^{-2}.
+\]
+On $|\zeta|\le.70$ and on the imaginary segment to $\pm\ii\pi$, the two multipliers of $e^\zeta,e^{2\zeta}$ differ from $1,0$ by less than $.017,.033$, respectively. Use $|q|\le\delta^2(e^{1.4}-1)$ and $|p|\le4|q|/(1-5\delta^2)$. The amplitude bound is 10. Integrating twice, $\calH_c=2\psi/\zeta^2$ satisfies $|\calH_c-1|<.36$ on the disk. On the imaginary segment it differs by less than $.051$ from $2(e^\zeta-1-\zeta)/\zeta^2$. Thus on $|h|\le.57$ its real part exceeds $.92$ and its modulus is less than $1.06$. For $.41\le |h|\le\pi$ we have $\Re\psi(\ii h)<-.065$, by the fourth-order cosine bound up to one and $1-\cos h\ge2h^2/\pi^2$ thereafter.
+
+The same inverse-contour argument now applies with $r$ in place of $N$, taking the square root of $\calH_c(0)=V/m$ near one. Its modulus is below $1.03$. The residual imaginary segment has length below $2\pi$ and the same arc bound applies. Hence \eqref{scalar} gives error at most $10^{34}r^{-19}$ per integral. The coefficients agree with the earlier ones under $y=m/(r\eta)$, by rescaling the local variable. The norm of each truncated series at $20/r$ in the variable $1/r$ is less than three, from
+\[
+ 1+1.03\cdot13\sum_{i=1}^{18}(2i-1)!!
+ \left(\frac{20}{1803\cdot.54^2}\right)^i<3.
+\]
+The full integrals also have modulus below three. Both weight norms are below four. Thus for $|u|=\delta$ the determinant error is at most
+\[
+ 64\left(\frac{3^6}{20^{19}}+
+ \frac{6\cdot3^5\,10^{34}}{1803^{19}}\right)(1803/r)^{19}.
+\]
+Inside the circle multiply this by $(u/\delta)^4$ for real $u>0$. Using $r y=m/\eta>1/2$, division by $u^4 y^3$ gives a bound below 27. This proves \eqref{weighted} by \eqref{polychecks} and completes the proof of Lemma~\ref{adjacent}.

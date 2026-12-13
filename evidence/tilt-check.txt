@@ -1,0 +1,16 @@
+m 1 sign intervals 110 depth 11 margin 0.2044801078736782
+x-range 0.1148515 0.1156312 min v 0.05658733405
+second derivative upper bound -2.704498263644818
+m 2 sign intervals 77 depth 10 margin 0.2091696746647358
+x-range 0.1260171 0.1273273 min v 0.02806400817
+second derivative upper bound -22.429084852147458
+m 3 sign intervals 75 depth 11 margin 0.20134753827005625
+x-range 0.1366296 0.1377804 min v 0.01403185992
+second derivative upper bound -83.05715255642777
+m 4 sign intervals 64 depth 11 margin 0.2591433674097061
+x-range 0.1449471 0.1462454 min v 0.00618924117
+second derivative upper bound -204.32978951693437
+m 5 sign intervals 64 depth 12 margin 0.23073512688279152
+x-range 0.1514927 0.1525048 min v 0.00177246459
+second derivative upper bound -428.4049869109507
+Tilt certificates passed 2.6

@@ -1,0 +1,129 @@
+\input{style}
+\hypersetup{pdftitle={Weighted concavity and the location of spaced big-descent ratios}}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Weighted concavity and the location of\\[3pt] spaced big-descent ratios\par}
+\draft
+\end{center}
+\begin{abstract}
+For permutations avoiding $123$ and $132$ we compare the product of two equally spaced big-descent counts with the square of the intervening count. Holding the distance from the right endpoint fixed, we prove a weighted concavity inequality on each residue class of lengths modulo three. It rules out every departure from strict unimodality except a possible pair of equal maxima. A pointwise comparison identifies the winning residue class. The first correction to the limiting ratio is $33j^2$ in the step index for spacing $j$. We compute two further terms and give uniform approximations when all indices vary. The optimal length never increases with the spacing. Its limiting slope is an algebraic function of degree 101 over the rational function field. This slope decreases from about $13.71$ to $9.65$ in units of the distance to the endpoint. We determine the limiting distribution of this length and of the lattice rounding error. At distance $a$ the number of distinct maximizing lengths, choosing one per spacing, is $c a+O(1)$ with $.73626739<c<.73626740$. The selected lengths, in lattice units, are rounded values of a strictly concave sequence. We count each of their seven possible changes and derive a cubic decay law for the frequencies of constant runs.
+\end{abstract}
+
+\section{The extremal problem}\label{intro}
+Let $b_{n,k}$ count permutations of length $n$ avoiding both $123$ and $132$ with $k$ big descents, that is, positions $i$ where $\pi_i>\pi_{i+1}+1$. By Elizalde, Rivera and Zhuang \cite[Theorem 1.2 and Lemmas 3.6, 3.9]{ERZ} the same counts apply to the pairs $\{123,213\}$ and $\{132,213\}$. Equivalently, one counts binary words of length $n$ ending in $1$, with $k$ occurrences in total of $10$ and $011$, allowing overlaps.
+
+The positive support ends at $d_n=\lfloor(2n-2)/3\rfloor$. For a prescribed distance $a=d_n-k$ and gap $1\le j\le a$, how large can $b_{n,k-j} b_{n,k+j}/b_{n,k}^2$ be as $n$ varies with $k\ge j$? Introduce
+\[
+ D=2n-2=3k+r,\qquad r=3a+e,\quad e\in\{0,1,2\},\qquad
+ Q_{r,j}(k)=\frac{b_{n,k-j}b_{n,k+j}}{b_{n,k}^2}.
+\]
+For each fixed $r\ge3j$ the admissible columns are $k=c+2h$ with $c=j+((r-j)\bmod2)$ and $h=0,1,\ldots$. We call this sequence a ray. One step adds three to $n$. Write $\Delta$ for the forward difference in this step and $q_r=Q_{r,1}$.
+
+\begin{theorem}\label{shape}
+At all admissible arguments,
+\begin{align}
+ (n+2)^2\Delta\log Q_{r,j}(k)&>(n+5)^2\Delta\log Q_{r,j}(k+2),\label{wlog}\\
+ Q_{r+1,j}(k+1)&>Q_{r,j}(k).\label{increase}
+\end{align}
+On every ray the values first increase strictly, then decrease strictly, allowing only a possible pair of equal consecutive maxima. Both strict parts are nonempty. The largest value over all lengths at distance $a$ occurs only on $r=3a+2$, hence only at $n\equiv2\bmod3$. If there are two such lengths they differ by three.
+\end{theorem}
+Theorem~\ref{shape} gives an exact algorithm for the sharp bound including every equality case. Starting at $h=1$, double $h$ until $\Delta Q$ is negative, then use binary search for the first nonpositive difference. The column there is optimal. Include its successor exactly when the difference vanishes. Use integer cross products of the sums in \eqref{count}. Theorem~\ref{location} below gives $O(\log(2+r))$ comparisons uniformly in $j$.
+
+\begin{table}[ht]
+\centering
+\caption{Examples of exact optimal lengths. A dash means the spacing is inadmissible. The diagonal column uses $j=a$.}
+\label{tab:examples}
+\input{examples}
+\end{table}
+
+\subsection{Relation to earlier work}
+All-position strict log-concavity of a single row is treated in \cite{Oct,Tiling}. It bounds all the present ratios by one by telescoping adjacent comparisons. The sharp truncation constants in \cite{Sharp} allow the right distance to vary. The fixed-distance problem for adjacent columns is studied in \cite{Adjacent}, which also excludes ties at gap one. We use the coefficient integral of \cite{Saddle}, the endpoint parameterization of \cite{Edge} and explicit contour bounds from \cite{Adjacent}. A weighted inequality for consecutive differences permits positive superposition over gaps. The adjacent result on strict unimodality alone does not imply this inequality.
+
+The arithmetic question of equality is separate. Section~\ref{sec:finite} gives finite certificates for strictness, without an upper bound on the length. No use is made of a general finiteness assertion about ties. The distribution results apply to any choice of an optimizer.
+
+\section{The tail at a fixed distance}\label{tail}
+With out-of-range binomials interpreted as zero, the run formula \cite{Oct,Edge,Sharp} gives, for $v=2n-2-3l\ge0$,
+\begin{equation}\label{count}
+ b_{n,l}=\sum_{i\ge1}\binom{i}{l+2-i}\binom{n-i}{l}
+ = B(v,l)=\sum_{i=0}^{\lfloor v/2\rfloor}
+ \binom{(v+l+2)/2-i}{v-2i}\binom{l+i}{i}.
+\end{equation}
+Indeed, if there are $i-1$ zero runs, choosing the long one runs according to the initial bit gives $\binom{i-1}{l+1-i}+\binom{i-1}{l+2-i}$. The remaining length is distributed over $l+1$ runs. In the first sum replace the old index $i$ by $n-l-i$ for the second. In particular
+\[
+ Q_{r,j}(k)=\frac{B(r+3j,k-j)B(r-3j,k+j)}{B(r,k)^2}.
+\]
+
+\begin{theorem}\label{third}
+Put
+\begin{align*}
+ L_{r,j}&=\frac{(r!)^2}{(r-3j)!(r+3j)!},\\
+ A_1&=66j^2,\qquad A_2=-2j^2(845r-537),\\
+ A_3&=2j^2(33830j^2+23113r^2-42922r+18838).
+\end{align*}
+For fixed $r,j$,
+\begin{equation}\label{logtail}
+ \log(Q_{r,j}(k)/L_{r,j})=\sum_{i=1}^3 A_i k^{-i}+O_{r,j}(k^{-4}).
+\end{equation}
+With $U=A_2+A_1^2/2$ and $V_3=A_3+A_1A_2+A_1^3/6$, the step expansion is
+\[
+ \frac{Q_{r,j}(c+2h)}{L_{r,j}}=1+\frac{33j^2}{h}
+ +\frac{U-c A_1}{4h^2}+\frac{V_3-2cU+c^2 A_1}{8h^3}+O_{r,j}(h^{-4}).
+\]
+In particular $\lim_{h\to\infty}h(Q/L_{r,j}-1)=33j^2$.
+\end{theorem}
+\begin{proof}
+For fixed $v$ multiply the second sum in \eqref{count} by $v!(2/l)^v$. Its $i$th summand is
+\[
+ \frac{4^i v^{\underline{2i}}}{i!\,l^i}
+ \prod_{t=0}^{v-2i-1}\left(1+\frac{v+2-2i-2t}{l}\right)
+ \prod_{t=1}^i(1+t/l).
+\]
+Only $0\le i\le3$ can contribute through degree three in $1/l$. Terms with $2i>v$ are absent. Expanding the logarithm of the sum, the first three coefficients are
+\[
+ v(4v-1),\qquad
+ -\frac{v(193v^2-360v+194)}6,\qquad
+ \frac{v(1316v^3-4849v^2+6344v-2784)}3.
+\]
+These follow by summing powers of the factors' linear coefficients through the third power. Substitute $(v,l)=(r-3s,k+s)$ for $s=-j,0,j$ with weights $1,-2,1$, including $v\log(l/2)-\log(v!)$. This gives \eqref{logtail}. Exponentiation and $k=c+2h$ give the second formula.
+\end{proof}
+The limiting ratios increase strictly with $r$ since $L_{r+1,j}/L_{r,j}=(r+1)^2/((r+1)^2-9j^2)$. Thus the interleaved sequence in natural length order is never eventually monotone. Any unimodality statement here must specify the residue class. On each ray $\Delta\log Q=-132j^2/k^2+O_{r,j}(k^{-3})$, strictly negative eventually.
+
+\begin{corollary}\label{direction}
+Put $Y_h=h(Q_{r,j}(c+2h)/L_{r,j}-1)/(33j^2)$. It approaches one from above when
+$1089j^2+537>845r+33c$, and from below when the inequality is reversed. The two sides are never equal.
+\end{corollary}
+\begin{proof}
+The coefficient of $1/h$ in $Y_h$ is $(1089j^2-845r+537-33c)/66$. Write $c=j+\epsilon$. If it vanished, $1089j^2-33j+537-33\epsilon$ would be divisible by $845=5\cdot13^2$. For $\epsilon=0$ the quadratic discriminant is $2\bmod5$, a nonsquare. For $\epsilon=1$ it is $-2015\cdot33^2$, divisible by 13 but not by $13^2$. A square modulo $13^2$ cannot have this property. The leading correction therefore determines the side of approach. Since $Y_h$ is rational in $h$, the approach is eventually monotone as well.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{tails.pdf}
+\caption{Two different normalizations on the ray $r=15$. Left, ratios divided by their own maxima. The marked columns maximize the unscaled ratios. Right, the normalized tail $Y_h$ of Corollary~\ref{direction} against a logarithmic step axis. The larger gaps approach the limit from above. Lines join selected lattice values.}
+\label{fig:tails}
+\end{figure}
+
+\input{comparison}
+\input{uniform}
+\input{locations}
+\input{distribution}
+\input{profiles}
+\input{runs}
+\newpage
+\input{finite}
+\assist
+\clearpage
+\appendix
+\input{estimates}
+\clearpage
+\input{dyadic}
+\clearpage
+\input{ordering}
+\clearpage
+\input{jumps}
+\clearpage
+\input{envelope}
+\clearpage
+\input{shaperefs}
+\end{document}

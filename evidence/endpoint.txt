@@ -1,0 +1,5 @@
+convexity, endpoint slope and weight separations passed
+Extremal slope factors
+1 2 z
+28 1 larger degree
+zero spacing degree 8

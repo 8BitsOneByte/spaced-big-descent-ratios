@@ -1,0 +1,98 @@
+\section{Uniform expansions with moving indices}\label{sec:uniform}
+We first derive a relative approximation valid for simultaneous variation of $r,j,k$. The distinction between a vanishing slack and a vanishing column is important. The former is described by an exact factorial factor. The latter can be handled directly by expanding a finite positive sum.
+
+\subsection{The coefficient integral}
+Write
+\[
+ a(t)=\arsinh(t/2),\quad f(t)=a(t)-\log(1-t^2),\quad
+ g(t)=\frac{2e^{3a(t)}}{(1-t^2)\sqrt{4+t^2}},\quad \dd=t\partial_t .
+\]
+For $v,l$ of the same parity the identity of \cite[Eq.~(1)]{Saddle} is
+\begin{equation}\label{integral}
+ B(v,l)=[t^v] g(t)e^{l f(t)}.
+\end{equation}
+Indeed the generating function in $n$ of column $l$ is $z^l U_{l+2}(z)/(1-z)^{l+1}$ by \eqref{count}. At $z=t^2$ the recursion for $U$ has roots $te^{a(t)}$ and $-te^{-a(t)}$. The two contributions to the coefficient agree by parity.
+
+For a single column put $x=v/D$, $D=3l+v$, $m=v/l=3x/(1-x)$ when $l>0$. Define $\rho$ by $\dd f(\rho)=m$ and put $u=\rho/\sqrt{4+\rho^2}$. Direct differentiation gives
+\begin{align*}
+ s&=1-5u^2,\quad M=s+8u,\quad L_0=s^2+16u,\quad L=(1-u^2)L_0,\\
+ m&=uM/s,\qquad V=\dd^2 f(\rho)=uL/s^2,\qquad
+ x=\frac{uM}{uM+3s},\qquad \dd=u(1-u^2)\partial_u .
+\end{align*}
+The saddle increases from zero to one as $x$ goes from zero to one. Define
+\begin{align}
+ \ph(x)&=f(\rho),\qquad
+ \mathcal E(x)=\tfrac{1-x}3\ph(x)-x\log\rho,\qquad
+ \mu(x)=\log\left(g(\rho)\sqrt{m/V}\right),\notag\\
+ \mathcal A(x)&=\mathcal E(x)-x+x\log x,\qquad
+ \mathcal P(v)=e^{-v}v^v/v!,\qquad \mathcal P(0)=1 .\label{entropy}
+\end{align}
+Use continuous values at zero. The functions $\ph,\mu,\mathcal A$ are real analytic on $[0,1)$, since $\rho/x$ is positive analytic near zero.
+
+\begin{theorem}\label{coefficient}
+For each $0<c_0<1$ and integer $d\ge0$ there are real analytic functions $\ell_i$ on $[0,c_0]$ such that uniformly for $0\le x\le c_0$,
+\begin{equation}\label{poisson}
+ \log B(v,l)=D\mathcal E(x)+\log\mathcal P(v)+\mu(x)
+       +\sum_{i=1}^d D^{-i}\ell_i(x)+O_{c_0,d}(D^{-d-1}).
+\end{equation}
+In particular the same coefficients work when $v$ stays bounded or vanishes.
+\end{theorem}
+\begin{proof}
+Near $m=0$ make the analytic change $t=w e^{\gamma(w,m)}$ defined by
+\[
+ f(we^\gamma)-m\gamma-w=A(m).
+\]
+Here is a construction uniform in $m$. Denote the left side by $F(w,\gamma,m)$ and set $\gamma_*=\log(\rho/m)$, analytic at zero. Both first derivatives in $w,\gamma$ vanish at $(m,\gamma_*,m)$. Take $A(m)=F(m,\gamma_*,m)$ and put $\gamma=\gamma_*+(w-m)h$. Subtract $A$ and divide by $(w-m)^2$. The resulting function is analytic. At $w=m=0$ it is affine in $h$ with slope one, since $F_{w\gamma}=1$ and $F_{\gamma\gamma}=0$ there. The analytic implicit function theorem gives $h$ on a fixed bidisk. Shrink this bidisk to keep $t_w$ nonzero. We have $t(m,m)=\rho$. A second derivative at $w=m$ gives $(w t_w/t)|_{w=m}=\sqrt{m/V}$, with the positive sign by continuity.
+
+Coefficient extraction at zero yields
+\[
+ B(v,l)=e^{lA(m)}[w^v]e^{lw}H(w,m),\qquad
+ H=g(t)\,w t_w/t.
+\]
+Set $\mathcal T H=-w\partial_w((H(w,m)-H(m,m))/(w-m))$. Integration by parts in the coefficient integral gives exactly
+\[
+ [w^v]e^{lw}H=\frac{l^v}{v!}H(m,m)+\frac1l[w^v]e^{lw}\mathcal T H .
+\]
+For any prescribed number of iterations the resulting functions are uniformly bounded on a smaller disk by Cauchy's estimate and removable division at $m$. Relative to $l^v/v!$, the contribution of $w^i$ is at most $m^i$. This bounds the remainder uniformly for $m$ sufficiently small. Moreover $H(m,m)=e^{\mu(x)}$ and $e^{l A(m)}l^v/v!=e^{D\mathcal E(x)}\mathcal P(v)$. Taking logarithms and using $l=D(1-x)/3$ proves the assertion near zero.
+
+On a compact subinterval of $0<x<1$ apply the Gaussian expansion of Appendix~\ref{sec:est} to \eqref{integral}, with arbitrary fixed order, and expand $\mathcal P(v)$ by Stirling's formula. The leading Gaussian term is $g(\rho)e^{D\mathcal E(x)}/\sqrt{2\pi l V}$. The analytic coefficients agree on the overlap by uniqueness, first for rational $x$ by taking admissible multiples, then throughout by continuity.
+\end{proof}
+
+\subsection{A relative estimate on the entire lattice}
+For clarity we specify an approximation even for configurations in which the left column approaches zero. In the next statement the constant in the relative error is independent of all three indices.
+\begin{theorem}\label{all}
+Fix a positive integer $p$. At each of $(v,l)=(r-3s,k+s)$, $s=-j,0,j$, approximate $B(v,l)$ as follows.
+\begin{enumerate}
+\item For $v/D\le1/2$ exponentiate \eqref{poisson} through $d=p-1$.
+\item For $v/D>1/2$ and $l>D^{1/3}$ use the Gaussian expansion of Appendix~\ref{sec:est} with $k,r$ replaced by $l,v$, $A=g(t)/g(\rho)$, and terms of orders $0$ through $3p-1$ in $N^{-1}$. Multiply the resulting series by $g(\rho)e^{D\mathcal E(x)}/\sqrt{2\pi l V}$.
+\item Otherwise use
+\[
+ \frac{n^l}{l!}\sum_{i=\lceil(l+2)/2\rceil}^{l+2}\binom i{l+2-i}
+ \sum_{h=0}^{3p-1}(-1)^h n^{-h}e_h(i,i+1,\ldots,i+l-1),
+\]
+where $e_h$ is the elementary symmetric function and $e_0=1$.
+\end{enumerate}
+Each relative error is $O_p(D^{-p})$ as $D\to\infty$. Inserting the three approximations into $Q_{r,j}$ gives the same relative error over the entire admissible lattice.
+\end{theorem}
+\begin{proof}
+The first case is Theorem~\ref{coefficient}. In the second, $N>.556\min(l,v)\gg D^{1/3}$ and the amplitude is uniformly bounded on the contour and disk of Appendix~\ref{sec:est}. The Gaussian expansion starts with one and has uniform error $O_p(N^{-3p})$. In the last case expand the falling product in the first sum of \eqref{count}. The sum of its nonnegative linear decrements $(i+h)/n$, $0\le h<l$, is $O((l+1)^2/n)=O(D^{-1/3})$. The absolute tail from degree $3p$ is at most the corresponding exponential-series tail of this sum. Each normalized product tends uniformly to one, and the weights are nonnegative. Thus the error is relative even at $l=0$. Multiplication and division of a fixed number of positive quantities preserve the bound.
+\end{proof}
+
+\subsection{A uniform version of the tail law}
+Return to $x=r/D$, and put $b=3j/D$ and $\delta_b F(x)=F(x-b)+F(x+b)-2F(x)$. On $x+b\le c_0<1$ the factorials in \eqref{poisson} give
+\begin{equation}\label{deltalog}
+ \log\frac{Q_{r,j}(k)}{L_{r,j}}=
+ \delta_b\left(D\mathcal A+\mu+\sum_{i=1}^d D^{-i}\ell_i\right)(x)
+ +O_{c_0,d}(D^{-d-1}).
+\end{equation}
+In fact $D\mathcal E+\log\mathcal P=D\mathcal A+v\log D-\log(v!)$.
+\begin{corollary}\label{uniformtail}
+Uniformly for $r\le k$, $1\le j\le r/3$, the error in \eqref{logtail} is
+\[
+ O\big(j^2(r+1)^3/k^4\big).
+\]
+In particular, for $r=o(k)$, $\log(Q/L_{r,j})\sim66j^2/k$. If $j/\sqrt{k}\to c$ is finite, then $Q/L_{r,j}\to e^{66c^2}$ in this regime. If $j/\sqrt{k}\to\infty$ the normalized ratio diverges.
+\end{corollary}
+\begin{proof}
+Use \eqref{deltalog} with $c_0=1/2$, $d=3$. The difference of any smooth function is $b^2$ times the triangular average of its second derivative. Expand the second derivatives of $\mathcal A,\mu,\ell_1$ at zero through degrees $2,1,0$, respectively. The remainders are bounded by a constant times $b^2(Dx^3+x^2+x/D+D^{-2})$, plus the original $O(D^{-4})$. Expand $D^{-1}=(3k+r)^{-1}$ to the same order in $1/k$. The error has the claimed bound. The retained coefficients are uniquely determined by taking each fixed pair $(r,j)$ and applying Theorem~\ref{third}.
+\end{proof}

@@ -1,0 +1,4 @@
+Intervals 71 maximum depth 7 second derivative -91.20203289121855 -0.014616695349104702
+q 1 first derivative [-5.6530699 +/- 5.42e-8]
+q 62/125 first derivative [-0.9996042 +/- 4.29e-8]
+q 497/1000 first derivative [-1.0021999 +/- 3.50e-8]

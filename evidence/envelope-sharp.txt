@@ -1,0 +1,2 @@
+Third derivative lower 10.653642256152043 mixed bounds and upper 0.08775200094145859 0.01492282920806555 159.44763242551133
+Small growth coefficient bound 12

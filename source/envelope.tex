@@ -1,0 +1,88 @@
+\section{Strict concavity before rounding}\label{sec:tilts}
+We prove the first assertion of Theorem~\ref{tilts} on all three residue classes. For given $r$ choose a maximizing length $n_j$ at each spacing and write $D_j^*=2n_j-2$. The lattice of possible denominators is a translate of $6\Z$. We will construct a strictly concave sequence $y_j$ such that
+\begin{equation}\label{rounded}
+ |D_j^*-3-r y_j|<3 .
+\end{equation}
+Thus $D_j^*$ is the unique nearest point to $r y_j+3$ on that lattice. The strict inequality refers to this representation of a chosen sequence, and makes no assertion about ties in $Q$.
+
+\subsection{The finite test}
+For $3\le r\le25002$ use the rows from Appendix~\ref{sec:dyadic}. The script \fl{envelopes.py} constructs the least concave majorant of $(j,n_j)$ by scanning from the left. At each insertion remove the previous last vertex while the last two slopes fail to decrease strictly. This replaces two segments by a chord lying above them. The resulting concave polygon is minimal since each vertex lies on the data. On each segment $[i,l]$ and for $i<j<l$ check
+\[
+ 0\le(l-i)(n_i-n_j)+(j-i)(n_l-n_i)<3(l-i).
+\]
+These are integer comparisons. The polygon is everywhere less than three above the given lengths at the integers. Shift it down by half its largest excess. The resulting error is strictly less than $3/2$ everywhere. Subtracting a sufficiently small positive multiple of $j^2$ makes it strictly concave while keeping that error. Rescaling the resulting lengths $u_j$ by $y_j=(2u_j-5)/r$ proves \eqref{rounded}.
+
+\subsection{A smooth threshold for large slack}
+Suppose $r\ge25000$. With $G(v,z)$ as in Appendix~\ref{sec:jumps} consider $x\in[.10,.16]$, $q\in[0,1]$, $z=x/r$ and
+\[
+ I(x,q)=\int_{-1}^1(1-|t|)G_{vv}(x(1+tq),z)\,dt .
+\]
+This is $2F(x,qx,z)$ in the notation of that appendix. We use
+\begin{align*}
+ G_{vvv}&>5,\quad |zG_{vvz}|<.1,\quad |zG_{vz}|<.0005,\quad
+ |z^2G_{zz}|<5000z^2 \qquad (0\le v\le .32),\\
+ G_{vvv}&<160,\quad |zG_{vvvz}|<.016,\quad |z^2G_{vvzz}|<.5
+ \qquad (.06\le v\le .16).
+\end{align*}
+The first three and the second line follow by the translated coefficient bounds of Appendix~\ref{sec:order} on 288 intervals of length $.001$ in $u$, using \fl{envelope\_bounds.py} and \fl{tilt\_bounds.py}. The fourth follows from the bound $1000z^2$ on $zG_z-zg_1$ using absolute coefficient sums and $i-1\le5$ for $i\le6$.
+
+It follows that $I_x>4$ since $\int_{-1}^1(1-|t|)(1+tq)\,dt=1$. The endpoint comparisons in Appendix~\ref{sec:order} give a unique root $x=X(q)$ for each $q$. It increases with $q$ by the strict decrease in $b^2$ there. Write $Y=1/X$. For $q=3j/r$, we start from $Y(q)$ and modify it slightly to obtain $y_j$. Indeed the step starting at $D_j^*-6$ is nonnegative and that at $D_j^*$ is nonpositive. Their $x$ coordinates are in $[.10,.16]$ by Appendix~\ref{sec:jumps}. We only need to move $Y(q)$ just inside the interval
+\[
+ ((D_j^*-6)/r,D_j^*/r).
+\]
+This proves \eqref{rounded} provided the required moves are small enough to preserve strict concavity. If a move is needed, at the endpoint being crossed the sign of $I$ can disagree with the exact sign only within the error bound on the step. An arbitrarily small extra displacement into the interval is always allowed.
+
+\subsection{Small relative gaps}
+For $0\le q\le .4$, $X<.114$ by the positive sign of $I(.114,.4)$ in \fl{envelope\_check.py}. Thus at the root $.06\le v=(1+tq)/Y\le .16$. Use angled brackets for integration with weight $1-|t|$ and put $p=t-vY'$. Twice differentiating $I(X(q),q)=0$ gives
+\[
+ Y Y'' \left\langle vG_{vvv}+zG_{vvz}\right\rangle
+ =\left\langle G_{vvvv}p^2-2zG_{vvvz}pY'+z^2G_{vvzz}(Y')^2\right\rangle .
+\]
+Here $z=1/(rY)$, and the terms proportional to the first derivative cancel. Put $L=\langle p^2\rangle=(1-qY'/Y)^2/6+(Y'/Y)^2$. Since $Y'\le0$, $L\ge1/6$ and $(Y')^2\le100 L$. For a sharper mixed-term bound, \fl{envelope\_bounds.py} gives $G_{vvv}<160$ and $|zG_{vvvz}|<.016$ on this smaller $v$ interval. Also $|z^2G_{vvzz}|\le5|zG_{vvz}|_{\rm abs}<.5$, where the subscript denotes the same bound with absolute coefficient sums. By Cauchy--Schwarz and $G_{vvvv}<-100$ the right side is less than $-49L$. The factor of $Y''$ is positive and less than $10(.16\cdot160+.1)$. Hence $Y''<-.03$.
+
+At either lattice endpoint all three slack fractions exceed $.015$. The error in $I$ is at most $2\cdot10^{12} z^7/(qx)^2\le 2\cdot10^{12}z^5/9$, using $j\ge1$. Since $I_x>4$ and $x,X\in[.10,.16]$, the necessary change in $Y$ is less than $.001/r^2$, by $D\ge156250$. At three successive gaps in this range the second difference of $Y$ is below $-.03(3/r)^2$, which more than covers four such errors.
+
+\subsection{The remaining relative gaps}
+Use weights $(w_{-1},w_0,w_1)=(1,-2,1)$ and put
+\[
+ H=\sum_t w_tG(v_t,z)=(qx)^2 I,\quad v_t=x(1+tq),\qquad
+ A=H_x=\sum_t w_t\big((1+tq)G_v+G_z/r\big)(v_t,z).
+\]
+At the root put $p_t=t-v_t Y'$. Implicit differentiation gives
+\begin{align*}
+ Y'&=\frac{G_v(v_1,z)-G_v(v_{-1},z)}{x A},\\
+ Y''&=\frac1A\sum_t w_t
+ \big(G_{vv}p_t^2-2zG_{vz}p_tY'+z^2G_{zz}(Y')^2\big)(v_t,z).
+\end{align*}
+In the last line only the derivatives of $G$ are evaluated at $(v_t,z)$.
+
+For any consecutive triple whose center has $q\ge.39$ enclose the three values and intervening segment in a single interval. On it take bounds $A\ge A_*>0$ near the roots and $-Y''\ge B_*>0$ at the roots, and let $\alpha z^2$ bound the error of $H$ at a crossed endpoint. The calculation below gives
+\[
+ 9 A_*B_*>4.4\alpha.
+\]
+At such an endpoint $|I|\le\alpha/(q^2r^2)<2\cdot10^{-5}$, so the whole interval from the endpoint to the root lies in this band. With $A_*>.01$ we obtain
+\[
+ |x-X|\le\alpha z^2/A_*,\qquad
+ |1/x-Y|\le \frac{x}{X}\frac{\alpha}{A_*r^2}
+ <1.01\frac{\alpha}{A_*r^2}.
+\]
+Here $\alpha\le22$. Thus $9B_*/r^2$ dominates the sum of the four displacement bounds. In the overlap with the small-gap argument take the smaller of all applicable bounds for each individual displacement. This is possible since each bounds the actual distance to the same interval. The modified sequence is strictly concave.
+
+\newpage
+\subsection{Interval checks for the curvature margin}
+Start with 61 intervals of length $.01$ covering $[.39,1]$. Enlarge each by $.00012$ on both sides, stopping at 1, since $3/r\le.00012$. On this enlargement $[a,b]$ bracket the entire band by $x\in[L,U]$ as in Appendix~\ref{sec:jumps}, using opposite signs at $(L,a)$ and $(U,b)$ with margins $2\cdot10^{-5}$ for $I$. This uses both monotonicities of $I$. Enclose $G_v$ as there and $G_{vv}$ by the endpoint values of $g_0''$ enlarged by $.01$ when $v\ge.015$ throughout, $.1$ otherwise. This uses the absolute sums for $zG_{vvz}$ in \fl{tilt\_bounds.py}. Substitute these bounds in the three derivative formulas. Bisect the original interval if any test fails.
+
+Take $\alpha=.001$ if $L(1-b)\ge.015$, by \eqref{growtherr}. If $L(1-b)>1802/156250$ but falls below $.015$, take $\alpha=10$ since the only small slack is above 1802, giving $9z^2$ by Appendix~\ref{sec:order}. Otherwise take $\alpha=22$. Indeed the largest recorded coefficient bound in \eqref{smallgrowth} is 12, so taking the logarithm costs at most one additional unit and the remaining coefficients cost at most eight. The other columns together cost less than one unit. The program \fl{envelope\_check.py} accepts respectively 163, 6 and 19 intervals, in each case with $A_*>.01$ and $9 A_*B_* /(4\alpha)>1.1$. This completes the proof.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$\alpha$ & Intervals & $A_*$ & $B_*$ & $9 A_* B_* /(4\alpha)$\\
+\midrule
+$.001$ & 163 & $.063$ & $.021$ & $3.996$\\
+$10$ & 6 & $.425$ & $12.445$ & $1.192$\\
+$22$ & 19 & $.484$ & $19.947$ & $1.126$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last three columns give separate lower bounds over each class. The product in the last column is formed on each interval before taking the minimum. In particular it uses the local curvature where the larger sign errors are needed.

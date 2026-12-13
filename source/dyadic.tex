@@ -1,0 +1,16 @@
+\section{Certified comparisons near the maximum}\label{sec:dyadic}
+The scripts \fl{bracket.c} and \fl{bracket.py} count the binary words directly. Let $A,B,C$ be the polynomials counting words ending in $0$, words ending in $1$ but not $01$, and words ending in $01$, respectively. Give each occurrence of $10$ or $011$ a weight $z$. Starting at length one with $(1,1,0)$, append one bit by the rule
+\[
+ (A,B,C)\longmapsto(A+z(B+C),\,B+zC,\,A).
+\]
+The coefficients of $B+C$ are the required counts. This positive recurrence allows a one-sided bound on all arithmetic errors, independent of cancellation in the final comparison.
+
+A nonzero number is represented by $m2^e$ with an integer $2^{119}\le m<2^{120}$. The operation \fl{plus} aligns binary exponents by a downward shift, then truncates again if a carry occurs. Each relative loss is below $2^{-117}$. By positivity, after $n$ steps the relative loss in any coefficient is at most $3n\,2^{-117}$. Zero is exact. For products split the two mantissas as $a_i2^{64}+b_i$. Keep
+\[
+ a_1a_2+\left\lfloor(a_1b_2+a_2b_1)/2^{64}\right\rfloor
+\]
+in units of $2^{128}$, then normalize exactly by a left shift. This loses less than two of those units, a relative loss below $2^{-109}$. The cross sum has fewer than 122 bits and the retained value has 111 or 112 bits. All operations fit in unsigned 128-bit arithmetic. A cross product of four counts uses three such multiplications. Up to length $10^6$ the combined relative loss is below $2^{-90}$.
+
+If the two product exponents differ by at least two, the order is determined. Otherwise align the mantissas by at most one bit, losing less than one unit. Require an absolute difference greater than $2^{45}$ units. This exceeds the sum of all preceding error allowances, since the aligned products are below $2^{120}$ units each before error correction. A failed separation stops the check.
+
+For speed, the code interpolates $t$ and $\beta$ in Theorem~\ref{location} and rounds the predicted position to the appropriate lattice. At most six consecutive differences near that position are tested. An inadmissible starting column is skipped. Each accepted case has a positive difference immediately followed by a negative one. The prediction is used only to choose which comparisons to try. Neither the interpolation nor any decimal approximation is used for their signs. For each $j$ the counter starts at $r=3j$ and advances by one after each successful bracket. The program verifies that exactly $\lfloor r/3\rfloor$ brackets were found for each $r$. The implementation uses a rolling array of the last 22 rows. The data file records the count and a reproducibility checksum for each slack.

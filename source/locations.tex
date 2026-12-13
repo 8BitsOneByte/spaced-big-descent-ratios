@@ -1,0 +1,114 @@
+\section{The location of the peak}\label{sec:loc}
+\subsection{The limiting equation}
+Put $q=3j/r$, $x=r/D$, $b=qx$ and $z=1/D$. Here the unsubscripted $q$ denotes a relative gap. For a single column with slack fraction $v$, write $T(v,z)$ for its count after a step divided by its count before it. Theorem~\ref{coefficient} gives on compact subintervals of $[0,1)$, for every fixed $d$,
+\begin{align}
+ \log T(v,z)&=\sum_{i=0}^d g_i(v) z^i+O_d(z^{d+1}),\label{stepseries}\\
+ g_0(v)&=2\ph(v),\qquad
+ g_1(v)=-6v\big(\ph'(v)+\mu'(v)\big).\notag
+\end{align}
+Indeed, the step replaces $(D,v)$ by $(D+6,v/(1+6z))$. The factor $\mathcal P$ cancels exactly. Differentiate $D\mathcal E$ at fixed slack, using $\mathcal E-v\mathcal E'=\ph/3$. For analyticity at zero one can equally use $D\mathcal A+v D\log D$ from \eqref{deltalog}, whose difference uses only analytic functions of $v,z$ after removal of the common term. This also determines all higher $g_i$ recursively by Taylor expansion.
+
+Write $\calB_b F=\delta_b F/(2b^2)$ and $\calB_0 F=F''/2$. Set
+\[
+ H_i(x,q)=\calB_{qx}g_i(x),\qquad
+ H_0(x,q)=\int_{-1}^1(1-|t|)\ph''(x(1+qt))\,dt .
+\]
+On $.10\le x\le.16$ and $0<q\le1$, use \eqref{stepseries} through order $d+2$ before dividing by $2b^2$. Since $b\ge3z$, the uniform result is
+\begin{equation}\label{discrete}
+ \frac{\Delta\log Q_{r,j}(k)}{2b^2}
+ =\sum_{i=0}^d H_i(x,q)z^i+O_d(z^{d+1}).
+\end{equation}
+The two extra analytic terms cost $O(z^{d+1})$ by the triangular integral. This argument does not differentiate error terms on a lattice.
+
+\begin{lemma}\label{profile}
+For $0\le q\le1$ the equation $H_0(x,q)=0$ has exactly one solution $\chi(q)$ on $0<x<1/(1+q)$. It satisfies $.10<\chi(q)<.16$, is analytic on a neighborhood of $[0,1]$, is even near zero and has positive derivative for $0<q\le1$.
+\end{lemma}
+\begin{proof}
+All needed signs can be checked by rational polynomial operations. In the saddle variable $u$ write $x=x(u)$ as above and put
+\[
+ P_1=\frac{M}{s(1-u^2)x'(u)},\qquad
+ P_{i+1}=\frac{P_i'(u)}{x'(u)}.
+\]
+Then $P_i=\ph^{(i)}(x(u))$. On $0<u<1/\sqrt5$, $x'(u)=3L_0/(uM+3s)^2$ is positive. The reduced numerators of $P_2,P_3,P_4$ have respectively $1,0,1$ distinct real roots on $(0,.448)$ by Sturm's rule. The signs at zero are $-,+,-$. The first root corresponds to
+$x_0=.10938084656\ldots$ and its $u$-coordinate is the root of
+\begin{align*}
+ C(u)={}&1875u^8-13000u^7+21500u^6-12600u^5+1050u^4\\
+ &+840u^3-116u^2-72u+11.
+\end{align*}
+The change of sign of $P_4$ occurs between $x=.16$ and $x=.32$. Also $\ph'''(.16)>8$ and $\ph'''(.32)<7$. Consequently $\ph'''>0$ on the full interval, and $\ph'''(x-t)>\ph'''(x+t)$ for $0<t\le x\le.16$. Indeed $\ph'''$ decreases to a minimum and then increases, with its value at $.32$ below that at $.16$.
+
+It follows from the integral that $\partial_x H_0>0$ everywhere, and pairing $t$ with $-t$ gives $\partial_q H_0<0$ for $q>0$, $x\le.16$. To check $H_0(.16,1)>0$, set
+\[
+ Y=\frac{1+u}{1-u},\quad
+ x=\frac{(Y-1)(Y^2+3Y-3)}{2Y^2(4-Y)},\quad
+ W(Y)=\frac{Y^3}{(3Y-Y^2-1)^2},\qquad 2\ph(x)=\log W(Y).
+\]
+The roots $Y(.16),Y(.32)$ lie in $(1.484900,1.484920)$ and $(1.806250,1.806270)$. Direct substitution gives $W(1.806250)>W(1.484920)^2$. The checks are reproduced in \fl{endpoint.py}. At $x=.10$ use $H_0(.10,0)<0$. The intermediate value and analytic implicit function theorems now prove all assertions, including a positive uniform lower bound on $\partial_x H_0$ along the solution.
+\end{proof}
+
+\subsection{The algebraic degree of the location function}
+\begin{proposition}\label{degree}
+The function $\chi(q)$ has algebraic degree 101 over $\Q(q)$. The same is true of $t(q)=(1/\chi(q)-1)/3$. This statement concerns a variable relative gap. Specializations such as $q=0,1$ have lower degrees.
+\end{proposition}
+\begin{proof}
+Write $A(y)=(y-1)(y^2+3y-3)$, $B(y)=2y^2(4-y)$ and $P(y)=3y-y^2-1$. Use the following three polynomial resultants:
+\begin{align*}
+ R(v,p)&=\Res_y(A(y)-vB(y),\,y^3-pP(y)^2),\\
+ S(x,b,p)&=\Res_c\left(\Res_a(R(x-b,a),\,ac-p^2),R(x+b,c)\right),\\
+ D_*(x,b)&=\Res_p(R(x,p),S(x,b,p)).
+\end{align*}
+At $x=\chi(q)$ and $b=qx$ the equation for the peak implies
+$W(Y(x-b))W(Y(x+b))=W(Y(x))^2$. Thus $D_*=0$. Exact elimination in \fl{elimination.py} gives $D_*=c b^6 R_*(x,b)$ for a nonzero integer $c$ and a primitive polynomial $R_*$ of total degree 101, of degrees 100 and 66 in $x$ and $b$, respectively. The following short check proves irreducibility without requiring a multivariate factorization algorithm. The reduction $J(X)=R_*(X,2X+3)\bmod443$ has degree 101 and satisfies
+\[
+ X^{443^{101}}\equiv X\pmod{J},\qquad \gcd(J,X^{443}-X)=1
+ \quad\text{in }\mathbb F_{443}[X].
+\]
+Since 101 is prime, $J$ is irreducible. The specialization retained the total degree, so every nonconstant factor would have retained its positive degree. This proves irreducibility over $\Q$. The substitution $b=qx$ is invertible after inverting $x$. Hence $R_*(x,qx)$ stays irreducible in $\Q[q,x]$, since its constant term in $x$ is nonzero. The nonvanishing of $R_*(0,0)$ is checked in the same calculation. Its $x$ degree is the original total degree, as the top homogeneous part specializes to a nonzero polynomial in $q$ times $x^{101}$. Gauss's lemma gives the claim.
+\end{proof}
+
+\subsection{The lattice correction}
+\begin{theorem}\label{location}
+Define
+\[
+ t(q)=\frac{\chi(q)^{-1}-1}{3},\qquad
+ \beta(q)=\frac{H_1(\chi(q),q)}{3\chi(q)\,\partial_x H_0(\chi(q),q)} .
+\]
+For any maximizing column $K$ and corresponding length $n^*$,
+\begin{align}
+ K&=r t(q)+\beta(q)+1+\epsilon,\qquad |\epsilon|\le1+O(r^{-1}),\label{kpeak}\\
+ n^*&=\frac{r}{2\chi(q)}+\frac{5+3\beta(q)}2+\frac32\epsilon.\label{npeak}
+\end{align}
+These estimates are uniform over $1\le j\le r/3$. There is a full expansion of the sign threshold in powers of $1/r$ with analytic coefficients in $q$. At every fixed truncation order the sign is determined outside an interval of the order of the first omitted term about that threshold.
+\end{theorem}
+\begin{proof}
+As $k$ increases, $x$ decreases in steps of size $O(1/r)$ in the indicated compact region. The lattice points nearest $x=.16$ and $x=.10$ are admissible for all large $r$. Their steps have opposite signs by Lemma~\ref{profile} and \eqref{discrete}, positive at the former and negative at the latter. Theorem~\ref{shape} places all maximizing columns between these points up to one step. The same argument works on a slightly smaller closed interval containing the entire curve in its interior.
+
+Insert $z=x/r$ in \eqref{discrete}. For each fixed $d$ the truncated function has derivative bounded away from zero and a unique root near $\chi(q)$, uniformly in $q$. The exact sign at lattice points agrees with its sign outside a distance $O_d(r^{-d-1})$ in $x$. Taylor expansion of the root starts with
+\[
+ x=\chi(q)-\frac{\chi(q) H_1(\chi(q),q)}{r\,\partial_x H_0(\chi(q),q)}+O(r^{-2}).
+\]
+Converting to $k=r(1/x-1)/3$ gives $r t(q)+\beta(q)+O(r^{-1})$. At a maximum the preceding difference is nonnegative and the following difference nonpositive. Their starting columns differ by two, proving \eqref{kpeak} and \eqref{npeak}. At ties both choices satisfy the same bounds. Higher orders follow by substitution with larger $d$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Limiting slopes and the constant correction. The last column is the leading length per unit right distance, since $r=3a+O(1)$.}
+\begin{tabular}{rrrrr}
+\toprule
+$q$ & $\chi(q)$ & $t(q)$ & $\beta(q)$ & $3/(2\chi(q))$\\
+\midrule
+0    & .109381 & 2.714123 & 3.236908 & 13.713553\\
+.2   & .110245 & 2.690223 & 3.223605 & 13.606004\\
+.4   & .113032 & 2.615680 & 3.179604 & 13.270561\\
+.6   & .118484 & 2.479980 & 3.087630 & 12.659910\\
+.8   & .128812 & 2.254411 & 2.881818 & 11.644851\\
+1    & .155377 & 1.811989 & 1.703289 &  9.653951\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The expansion at small relative gap is
+\begin{equation}\label{curvature}
+ t(q)=t(0)+\frac{\ph''''(x_0)}{36\ph'''(x_0)}\,q^2+O(q^4).
+\end{equation}
+Indeed $H_0=\ph''+x^2 q^2\ph''''/12+O(q^4)$. The quadratic term in \eqref{curvature} is negative. It produces a displacement of order $j^2/r$ in column units. In particular the first displacement on the lattice scale occurs when $j$ is of order $\sqrt r$.

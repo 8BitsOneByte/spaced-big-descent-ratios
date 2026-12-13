@@ -1,0 +1,1 @@
+All 6050 count checks and 851 peak comparisons passed. All 15 jump witnesses passed.

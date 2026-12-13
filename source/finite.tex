@@ -1,0 +1,19 @@
+\section{Strictness on finite sets of rays}\label{sec:finite}
+\begin{proposition}\label{brackets}
+For $3\le r\le100000$ and every $1\le j\le r/3$ the ray is strictly unimodal, without any upper bound on $k$.
+\end{proposition}
+\begin{proof}
+There are two checks. The first, independent of Lemma~\ref{adjacent}, covers $3\le r\le450$ or 33675 rays. For $k=c+2h$ let $V_s=(r-3s)!\,B(r-3s,k+s)$ and $A(h)=V_{-j}V_j$, $B_0(h)=V_0^2$. The polynomial
+\[
+ A(h)B_0(h+1)-A(h+1)B_0(h)
+\]
+has degree $4r-2$. In each case its nonzero coefficients in ascending order are first negative and then positive, with strictly negative constant coefficient. Division by $h$ raised to the first positive power gives a strictly increasing function for $h>0$. The script \fl{full\_rays.py} locates the unique positive root strictly between consecutive integers by substitution, starting with the bracket $[0,2r]$. Thus the sign changes once without a zero at any admissible column.
+
+For the full range the second check uses Theorem~\ref{shape}. For each of the $1666650000$ pairs $(r,j)$ it supplies an integer $n_0$ with admissible predecessor and strict inequalities
+\[
+ Q_{r,j}(k_0-2)< Q_{r,j}(k_0)> Q_{r,j}(k_0+2),
+ \qquad k_0=(2n_0-2-r)/3 .
+\]
+This is sufficient by \eqref{wlog}. The recurrence and the rounding bounds used for the check are given in Appendix~\ref{sec:dyadic}. The two methods return the same lengths on their common domain.
+\end{proof}
+The finite computation does not resolve the absence of every tie at unbounded gap and distance. The curvature, localization and distribution results do not require such an exclusion.

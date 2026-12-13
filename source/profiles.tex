@@ -1,0 +1,104 @@
+\section{How many different optimal lengths occur?}\label{sec:profiles}
+The distribution law has a deterministic refinement. For each of the seven possible drops in Theorem~\ref{jumps} its frequency times $a$ predicts its count with bounded error. To retain the constant term, we first describe an exact finite formula.
+
+\subsection{Seven supporting lines}
+Write
+\[
+ Z_j=\frac{N_a(j)-2}{3},\qquad D_j=Z_j-Z_{j+1}\quad(j<a),\qquad
+ S_m=\max_{1\le j\le a}(Z_j+mj).
+\]
+Here $D_j$ counts the drop in units of three. All statements below hold for any choice of an optimizer at each gap.
+
+\begin{theorem}\label{tilts}
+For every $a\ge1$ there is a strictly concave sequence of real numbers $f_j$ with $|f_j-Z_j|<1/2$ at every spacing. On any arithmetic progression $j=i+hl$ with $h\ge1$, and for every integer $m$, the sequence $Z_{i+hl}+ml$ is nondecreasing up to a maximum and nonincreasing thereafter. Consequently
+\begin{equation}\label{counts}
+ \#\{1\le j<a:D_j>m\}=a+S_m-S_{m+1},\qquad 0\le m\le5 .
+\end{equation}
+In particular the number of distinct lengths is $1+a+S_0-S_1$.
+\end{theorem}
+\begin{proof}
+For the first assertion use Appendix~\ref{sec:tilts} with $r=3a+2$ and $f_j=(r y_j+1)/6$. A strictly concave sequence on a progression remains strictly concave after adding a linear function. Rounding to the nearest integer preserves both weak monotonicities and commutes with adding integers. Applying this with $h=1$, the total downward variation of the tilted sequence equals its maximum minus its last term. Thus
+\[
+ \sum_{j<a}(D_j-m)_+=S_m-Z_a-ma .
+\]
+Subtract the identity at $m+1$ and use integrality. Each positive drop contributes one new length by Corollary~\ref{spacing}.
+\end{proof}
+
+\subsection{Curvature of the limiting length}
+\begin{lemma}\label{curv}
+$C_0''<0$ on $[0,1]$, and $5<-C_0'(1)<6$.
+\end{lemma}
+\begin{proof}
+Set $y=2C_0=1/\chi$ and $v_t=(1+tq)/y$. For $q\le2/5$, $\chi(q)<.114$ by the positive sign of $H_0(.114,2/5)$. Differentiate the identity $\int_{-1}^1(1-|t|)\ph''(v_t)\,dt=0$ twice. In $v_t''=-2v_t'y'/y-v_t y''/y$ the first term integrates against $\ph'''$ to zero by the first derivative identity. Hence
+\[
+ \frac{y''}{y}\int_{-1}^1(1-|t|)v_t\ph'''(v_t)\,dt
+ =\int_{-1}^1(1-|t|)\ph''''(v_t)(v_t')^2\,dt<0 .
+\]
+Indeed $v_t<.16$ and Lemma~\ref{profile} gives both signs.
+
+For $2/5\le q\le1$, let $g=2\ph$, and use weights $(w_{-1},w_0,w_1)=(1,-2,1)$. Differentiating $\sum_t w_t g(v_t)=0$ gives
+\[
+ A=\sum_t w_t(1+tq)g'(v_t)>0,\qquad
+ d=\frac{y'}y=\frac{g'(v_1)-g'(v_{-1})}{A},\qquad
+ y''=\frac{\sum_t w_t g''(v_t)(t-(1+tq)d)^2}{A}.
+\]
+The sign of $A$ follows from $\partial_x H_0>0$ at the root. For reproducibility, bisect $[2/5,1]$ until interval substitution gives $A>0$ and a negative numerator. Enclose $\chi$ by its endpoint values, bracketing each by opposite signs of $H_0$ at rational arguments less than $10^{-9}$ apart. Bound $g'$ at the endpoints of each $v_t$ interval and at $x_0$ if inside, and $g''$ at the endpoints, using Lemma~\ref{profile}. The script \fl{curvature.py} accepts 71 intervals, with $C_0''<-.014$ on this portion. At $q=1$ it gives $-5.654<C_0'(1)<-5.653$.
+\end{proof}
+
+\subsection{Counts with bounded errors}
+Put $\tau_0=0$, $\tau_6=1$ and define $\tau_m$ by $-C_0'(\tau_m)=m$ for $1\le m\le5$. With $r=3a+2$ define
+\[
+ B_m(a)=
+ \begin{cases}
+ [r(C_0(\tau_m)+m\tau_m)+G(\tau_m)-2]/3,&0\le m\le5,\\
+ 6a+[r C_0(1)-2C_0'(1)+G(1)-2]/3,&m=6 .
+ \end{cases}
+\]
+\begin{theorem}\label{bounded}
+For $0\le m\le6$, $|S_m-B_m(a)|\le1/2+O(1/a)$. Thus replacing $S_m$ by $B_m(a)$ in \eqref{counts} costs at most $1+O(1/a)$ in each cumulative count. In particular
+\[
+ \#\{N_a(j):1\le j\le a\}=\big[1-\tau_1+C_0(0)-C_0(\tau_1)\big]a+O(1).
+\]
+The coefficient lies between $.73626739$ and $.73626740$.
+\end{theorem}
+\begin{proof}
+For $m\le5$, the function $C_0(q)+mq$ has its maximum at $\tau_m$, with zero derivative even at $\tau_0$. By Lemma~\ref{curv} its decrease is bounded below by a positive constant times $(q-\tau_m)^2$. The perturbation from $G(q)-G(\tau_m)$ is $O(|q-\tau_m|)$. Completing the square shows that the predictor of $Z_j+mj$ exceeds $B_m(a)$ by at most $O(1/a)$. Taking a lattice point within $3/r$ of $\tau_m$ gives the reverse bound. At $m=6$ use $S_6=Z_a+6a$ and $q=1-2/r$. The error estimate for $S_m$ now follows from \eqref{npeak}. Substitution proves the assertions. The numerical enclosure follows by bisection as in Lemma~\ref{curv}, with code in \fl{frequencies.py}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Limiting proportions of the seven drops in length. The last column gives the exact counts among the 899 changes at distance 900.}
+\label{tab:drops}
+\begin{tabular}{rrrr}
+\toprule
+Drop $3m$ & $\tau_m$ & Proportion & Count at $a=900$\\
+\midrule
+0 & .000000 & .263733 & 236\\
+3 & .496153 & .385859 & 348\\
+6 & .768545 & .189255 & 171\\
+9 & .893360 & .088169 & 79\\
+12 & .953968 & .044762 & 40\\
+15 & .986504 & .024057 & 21\\
+18 & 1.000000 & .004166 & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The initial constant stretch}
+The first change has a different scale. Let $J_a$ be the largest gap with $N_a(J_a)=N_a(1)$, and let $\kappa=-C_0''(0)/2>0$. When $a$ is uniform on $\{1,\ldots,A\}$,
+\begin{equation}\label{plateau}
+ \lim_{A\to\infty}\Pr\{J_a/\sqrt a\ge t\}=(1-\kappa t^2)_+,\qquad t\ge0 .
+\end{equation}
+Indeed for $t>0$ put $j=\lceil t\sqrt a\rceil$. Monotonicity reduces the event to equality of the two lengths at $1,j$. By Theorem~\ref{law}, in units of three the two predictors differ by $\kappa t^2+o(1)$, and the first predictor has a uniform limiting fractional part. The measure of starting positions for which rounding to the nearest integer gives the same answer is $(1-\kappa t^2)_+$. The rounding ambiguities have zero limiting measure. At $t=0$ the assertion is immediate.
+
+\subsection{A rate in the joint law}
+We record a uniform discrepancy bound which needs no arithmetic separation theorem. For any intervals $I\subset[0,1]$, $J\subset[-3/2,3/2]$,
+\begin{equation}\label{discrepancy}
+ \#\{j\le a:j/a\in I,\ E_a(j)\in J\}
+ =a|I||J|/3+O(a^{2/3}).
+\end{equation}
+The number of gaps at a given distance that could have a tie is $O(a^{2/3})$, by the same argument.
+
+Here are details of the exponential sum estimate. Put $f(j)=(P_r(j)-2)/3$. By Lemma~\ref{curv}, $-f''\asymp1/a$ on the whole interval for large $a$. For integer $1\le h\le a$, set $\delta=\frac14\sqrt{h/a}$. The derivative of $hf$ is decreasing and crosses $O(h)$ integer levels. The portions within $\delta$ of an integer contain $O(h(1+\delta a/h))$ integer points. On each remaining interval the sum of $e^{2\pi\ii hf(j)}$ is $O(1/\delta)$. Indeed the increments $u_j=h(f(j+1)-f(j))$ are monotone within one interval $[k+\delta,k+1-\delta]$ after omitting the last point. Sum by parts using $(e^{2\pi\ii u_j}-1)^{-1}$, whose size and total variation are $O(1/\delta)$ by the cotangent formula. Hence each sum over an arbitrary subinterval is $O(\sqrt{ha})$.
+
+For completeness, majorize and minorize an arc indicator on the unit circle by enlarging and shrinking the arc by $\epsilon=a^{-1/3}$ at each end and convolving with the uniform probability density on $[-\epsilon,\epsilon]$. Use zero or one for empty or full arcs. The constant coefficients differ from the arc length by $O(\epsilon)$ and the remaining coefficients are $O(\min(1/h,1/(\epsilon h^2)))$. Summing with the preceding bound through $h=a$ and the trivial bound thereafter gives $O(a^{2/3})$. This applies to the fractional part of $f(j)$ for $j/a\in I$. The rounding prescription can fail only within $O(1/a)$ of a half-integer by \eqref{npeak}. Those positions also include any ties, and the arc bound shows they contribute at most $O(a^{2/3})$. Nearest-lattice rounding now gives \eqref{discrepancy}.

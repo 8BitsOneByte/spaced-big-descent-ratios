@@ -1,0 +1,1 @@
+verified intervals 130 max depth 5 max pad 4 least lower bound 0.6177597753703594 time 2.92

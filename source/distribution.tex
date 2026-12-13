@@ -1,0 +1,115 @@
+\section{Distributions of maximizing lengths and peak values}\label{sec:dist}
+Set
+\[
+ C_0(q)=\frac1{2\chi(q)},\qquad G(q)=\frac{5+3\beta(q)}2,\qquad
+ P_r(j)=r C_0(3j/r)+G(3j/r).
+\]
+Write $N_a(j)$ for a maximizing length at distance $a$, and
+$E_a(j)=N_a(j)-P_{3a+2}(j)$. These are deterministic sequences. The probability laws refer to uniform sampling of integer indices. By \eqref{npeak}, $|E_a(j)|\le3/2+O(1/a)$ and $N_a(j)\in2+3\Z$.
+
+\begin{theorem}\label{law}
+The following statements hold for any choice in case of equality.
+\begin{enumerate}
+\item Suppose $j_a/\sqrt a\to c<\infty$, $1\le j_a\le a$. Then
+\[
+ P_{3a+2}(j_a)=3C_0(0)a+2C_0(0)+G(0)+\tfrac32 c^2 C_0''(0)+o(1).
+\]
+The errors $E_a(j_a)$ are equidistributed on $[-3/2,3/2]$ as $a$ varies. The successive increments of $N_a(j_a)$ are eventually 12 or 15. The limiting frequency of 15 is $C_0(0)-4=.57118422\ldots$.
+\item For $j_a=a$ the same equidistribution holds. The increments are eventually 9 or 12. The limiting frequency of 12 is $C_0(1)-3=.21798361\ldots$.
+\item For fixed $a$ let $J$ be uniform on $\{1,\ldots,a\}$. As $a\to\infty$,
+\[
+ \left(\frac{J}{a},\frac{N_a(J)}a,E_a(J)\right)
+ \ \Longrightarrow\ \big(U,\,3C_0(U),\,V_0\big),
+\]
+where $U$ and $V_0$ are independent and uniform on $[0,1]$ and $[-3/2,3/2]$. In particular the middle coordinate has distribution function $1-C_0^{-1}(y/3)$ between its two endpoints.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The first expansion follows by evenness and Taylor's theorem, as $9j_a^2/(3a+2)\to3c^2$. In the second case $q=1-2/r$, so the predictor equals
+\[
+ 3C_0(1)a+2C_0(1)-2C_0'(1)+G(1)+O(1/a).
+\]
+Both $C_0(0)$ and $C_0(1)$ are irrational. Their degrees are eight and 28, respectively. For the former eliminate $u$ between $C(u)=0$ and $x=x(u)$. For the latter let $A(y)=(y-1)(y^2+3y-3)$, $B(y)=2y^2(4-y)$ and $P(y)=3y-y^2-1$. Eliminate $Y,y$ in order from
+\[
+ A(Y)=2xB(Y),\quad Y^3 P(y)^4=y^6P(Y)^2,\quad A(y)=xB(y).
+\]
+The iterated resultant is a nonzero constant times $x^2$ times an irreducible polynomial of degree 28. Both factorizations are checked by \fl{endpoint.py}. The displayed endpoint decimals are for orientation. For the jump ranges it suffices that $.109<x_0<.110$ and $.155<\chi(1)<.156$.
+
+In either case the fractional parts of $(P_r(j_a)-2)/3$ are equidistributed, by irrational rotation and an $o(1)$ perturbation. Outside an arbitrarily small neighborhood of the half-integers, the maximizing length must eventually be the nearest member of $2+3\Z$ by \eqref{npeak}. This proves equidistribution of the errors. The increments are multiples of three in an interval of radius $3+o(1)$ about the respective slopes $3C_0(0)$ and $3C_0(1)$. Only the two stated values are possible. Telescoping gives their frequencies.
+
+For the third assertion set $r=3a+2$. It suffices to show that the pair consisting of $q=3J/r$ and the fractional part of $(P_r(J)-2)/3$ tends to uniform measure on the unit square. Fix a nonzero integer $h$ and restrict $q$ to any subinterval. In the corresponding exponential sum the phase in turns is $h(P_r(j)-2)/3$. Its derivative in $j$ is $hC_0'(q)+O_h(1/r)$ and the second derivative is $O_h(1/r)$. There are only finitely many $q$ where $hC_0'(q)$ is integral, since $C_0$ is analytic on a neighborhood of $[0,1]$ and is nonlinear by \eqref{curvature}. Remove arbitrarily short neighborhoods of those points. On the remaining intervals split the sum into blocks of length $\lfloor r^{1/3}\rfloor$. Taylor replacement by a linear phase has error $O_h(r^{-1/3})$ per term. The linear exponential sum in each block is bounded independently of $r$ by the geometric series. After division by $a$ the sum tends to zero, letting the removed measure tend to zero last. The Fourier criterion for equidistribution now proves the assertion about the pair. Rounding as before gives the joint law, since $q-J/a=O(1/a)$ and $C_0$ is strictly decreasing.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{lengths.pdf}
+\caption{Left, optimal length per unit distance for $a=80$, with the limiting curve as a function of $j/a$. Right, the empirical distribution of the signed difference from $P_{3a+2}(j)$ at $a=900$, with the limiting uniform distribution. Points use certified lattice peaks.}
+\label{fig:distribution}
+\end{figure}
+
+\subsection{Changing the gap by one}
+\begin{corollary}\label{spacing}
+For every $r\ge3$ the maximizing length on a ray is nonincreasing as the gap increases, for any choices at ties. If $J$ is uniform on $\{1,\ldots,a-1\}$ then
+\[
+ \frac{N_a(J)-N_a(J+1)}3
+ \ \Longrightarrow\ \lfloor -C_0'(U)+V_1\rfloor,
+\]
+where $U,V_1$ are independent uniform variables on $[0,1]$. In particular the proportion of gaps that change the optimum tends to
+$\int_0^1\min(1,-C_0'(t))\,dt$.
+\end{corollary}
+\begin{proof}
+On a compact interval interior to $(.10,.16)$ containing all transition points for large $r$, $\partial H_0/\partial(q^2)$ is strictly negative even at zero, where its value is $x^2\ph''''(x)/12$. The negativity is uniform. All $H_i$ are analytic in $q^2$ there. Since successive squared relative gaps differ by at least $27/r^2$, \eqref{discrete} through $d=2$ makes the normalized step strictly decreasing in $j$ at each column in this interval. At a maximizing column for $j$ the step is nonpositive, hence it is strictly negative there for $j+1$. This column is admissible for both gaps by \eqref{kpeak}. Theorem~\ref{shape} proves the ordering for all sufficiently large $r$. Appendix~\ref{sec:order} supplies effective bounds and the remaining finite checks.
+
+The change of the predictor divided by three, from $j$ to $j+1$, is $C_0'(q)+O(1/r)$. The proof of Theorem~\ref{law} gives a uniform fractional part independently of $q$ in the limit. Nearest-integer rounding of the two predictors therefore gives the displayed law. The discontinuity sets of both rounding operations have zero limiting measure. The last assertion follows from the probability of a nonzero integer change, testing at the continuity point $1/2$.
+\end{proof}
+
+\begin{theorem}\label{jumps}
+The following are the exact sets of possible changes of the global optimal length:
+\begin{align*}
+ N_a(j)-N_a(j+1)&\in\{0,3,6,9,12,15,18\} &&(j<a),\\
+ N_{a+1}(j)-N_a(j)&\in\{12,15,18,21,24,27\} &&(j\le a),\\
+ N_{a+1}(a+1)-N_a(a)&\in\{9,12\}. &&
+\end{align*}
+These conclusions apply to every choice at a possible tie.
+\end{theorem}
+\begin{proof}
+The bounds are proved in Appendix~\ref{sec:jumps}. Only multiples of three occur by Theorem~\ref{shape}. In increasing order of the displayed changes, examples $(a,j)$ for the first two lines are
+\begin{align*}
+ &(6,1),\ (3,1),\ (2,1),\ (5,4),\ (12,11),\ (26,25),\ (85,84),\\
+ &(2,1),\ (2,2),\ (1,1),\ (8,8),\ (21,21),\ (62,62).
+\end{align*}
+For the last line take $a=3$ and $a=1$, respectively. All these lengths occur in the independent polynomial table of Section~\ref{sec:finite}.
+\end{proof}
+
+\subsection{Uniform peak heights}
+Let $M_{r,j}$ be the largest value on the ray. For $q=3j/r$ and $x$ near $\chi(q)$ put
+\[
+ F(x,q)=x^{-1}\delta_{qx}\mathcal A(x),\qquad
+ G_0(x,q)=\delta_{qx}\mu(x),\qquad G_i(x,q)=x^i\delta_{qx}\ell_i(x)\quad(i\ge1).
+\]
+\begin{theorem}\label{heights}
+Uniformly in $1\le j\le r/3$, writing $\chi=\chi(q)$,
+\begin{equation}\label{maxlog}
+ \log\frac{M_{r,j}}{L_{r,j}}=rF(\chi,q)+G_0(\chi,q)+O(q^2/r).
+\end{equation}
+For $j=o(r)$ this implies
+\[
+ \log M_{r,j}\sim -\frac{m_0(m_0+3)^2}{V_0^*}\frac{j^2}{r},
+ \qquad m_0=\frac{3x_0}{1-x_0},\quad V_0^*=\dd^2 f(\rho(x_0)).
+\]
+Thus $j/\sqrt r\to c$ gives a limit $\exp(-m_0(m_0+3)^2 c^2/V_0^*)$. For $q$ tending to a positive constant the peak is exponentially small in $r$.
+\end{theorem}
+\begin{proof}
+On this compact region $F,G_i$ and all fixed-order $x$ derivatives are $O(q^2)$. Since $\mathcal A-x\mathcal A'=\ph/3-x$,
+\[
+ F_x(x,q)=-\frac{\delta_{qx}\ph(x)}{3x^2}=-\frac{q^2}{3}H_0(x,q).
+\]
+Thus $F_x(\chi,q)=0$. The maximizing $x$ is $\chi+O(r^{-1})$ by Theorem~\ref{location}. Taylor expansion of \eqref{deltalog} through $d=3$ gives \eqref{maxlog}, using $q\ge3/r$. More precisely, with $d_0=-3\chi^2(K-rt(q))$, the next term is
+\[
+ \frac{G_1(\chi,q)+d_0\,\partial_x G_0(\chi,q)+d_0^2 F_{xx}(\chi,q)/2}{r}
+ +O(q^2/r^2).
+\]
+This records the first effect of rounding on the height.
+
+For $j=o(r)$, use $\log L_{r,j}=-9j^2/r+O(j^2(j+1)/r^2)$ by expanding its finite product. The leading quadratic term in $rF$ combines with this to give $9x_0\mathcal E''(x_0)j^2/r$. Differentiation gives $\mathcal E''=-(m+3)^3/(9V)$. For a positive limiting $q$, \eqref{poisson} and Stirling's formula give $\log M_{r,j}/r=\delta_{q\chi}\mathcal E(\chi)/\chi+o(1)$, also at $q=1$ by continuity and $\log\mathcal P(v)=O(\log(2+v))$. The limit is negative by strict concavity of $\mathcal E$.
+\end{proof}
